@@ -1,20 +1,21 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#2a1b13;color:#efe4d2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sheila Sil</title>
 <meta name="description" content="Sheila Sil — developer, founder and teacher in Katy, Texas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a contact sheet under a loupe. Full-bleed plates, thin-weight
-   condensed display type that breaks the gutter, mono captions like
-   film-edge markings. One accent: the PSP screen's phosphor blue. */
+/* Layout: a contact sheet under a loupe, printed on dark roast.
+   Full-bleed plates, thin-weight condensed display type that breaks the
+   gutter, mono captions like film-edge markings. One accent: caramel. */
 :root{
-  --paper:#ebeae6;
-  --ink:#121213;
-  --mute:#76756f;
-  --line:#c9c8c2;
-  --plate:#e1e0db;
-  --accent:#2f6fe4;
+  --paper:#2a1b13;
+  --ink:#efe4d2;
+  --mute:#a8927b;
+  --line:#4a3427;
+  --plate:#352419;
+  --accent:#e3a466;
+  color-scheme:dark;
   --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -22,9 +23,7 @@
   --ease:cubic-bezier(.19,1,.22,1);
   --ease-io:cubic-bezier(.7,0,.2,1);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0e0e0f;--ink:#e8e7e2;--mute:#8a8983;--line:#2a2a2b;--plate:#161617;--accent:#7fb2ff;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0e0e0f;--ink:#e8e7e2;--mute:#8a8983;--line:#2a2a2b;--plate:#161617;--accent:#7fb2ff;color-scheme:dark}
+:root[data-theme="light"]{--paper:#efe6d8;--ink:#2a1b13;--mute:#80695a;--line:#d3c4b0;--plate:#e5d9c7;--accent:#a8602a;color-scheme:light}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -40,8 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* grain */
 body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;background-image:var(--grain,none);
-  opacity:.07;animation:grain 1.2s steps(6) infinite}
-:root[data-theme="dark"] body::after{opacity:.1}
+  opacity:.11;animation:grain 1.2s steps(6) infinite}
+:root[data-theme="light"] body::after{opacity:.07}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-1%,3%)}80%{transform:translate(4%,1%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
 
@@ -80,16 +79,18 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .scrollbar__track{width:90px;height:1px;background:rgba(255,255,255,.3);position:relative}
 .scrollbar__fill{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
 
-/* cursor */
-.cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;mix-blend-mode:difference;color:#fff;display:none}
-@media (pointer:fine){.cur{display:block}}
-.cur__dot{position:absolute;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;border-radius:50%}
-.cur__ring{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;
-  display:grid;place-items:center;transition:width .6s var(--ease),height .6s var(--ease),margin .6s var(--ease),background-color .4s}
-.cur__ring span{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .3s;color:#000}
-.cur.is-big .cur__ring{width:84px;height:84px;margin:-42px 0 0 -42px;background:#fff}
-.cur.is-big .cur__ring span{opacity:1}
-.cur.is-link .cur__ring{width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff}
+/* cursor: a drop of creamer. Drawn white in a difference-blended layer
+   (so it inverts what's under it); a second, normal layer in the text
+   colour fades in when it latches onto a headline. */
+.cur,.fluid-ink{position:fixed;inset:0;z-index:150;pointer-events:none;display:none}
+.cur{mix-blend-mode:difference}
+.fluid-ink{z-index:151;opacity:0}
+.cur canvas,.fluid-ink{width:100%;height:100%;display:block}
+.has-fluid .cur,.has-fluid .fluid-ink{display:block}
+.has-fluid,.has-fluid *{cursor:none!important}
+.cur__lbl{position:absolute;left:0;top:0;font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#000;
+  opacity:0;transition:opacity .3s;white-space:nowrap;will-change:transform}
+.cur.is-big .cur__lbl{opacity:1}
 
 /* ============ HERO ============ */
 .hero{position:relative;padding:calc(env(safe-area-inset-top,0px) + 76px) var(--gut) 28px;min-height:min(100svh,1000px);display:grid;
@@ -345,7 +346,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   <span class="intro__n" id="introN">000</span>
 </div>
 
-<div class="cur" id="cur" aria-hidden="true"><div class="cur__ring"><span id="curLbl">view</span></div><div class="cur__dot"></div></div>
+<div class="cur" id="cur" aria-hidden="true"><canvas id="fluid"></canvas><span class="cur__lbl" id="curLbl">view</span></div>
+<canvas class="fluid-ink" id="fluidInk" aria-hidden="true"></canvas>
 
 <header class="chrome chrome--top">
   <a class="brand" href="#index">Sheila Sil<span>S—S / 2026</span></a>
@@ -390,7 +392,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   </div>
 
   <div class="hero__foot">
-    <p class="hero__lede">Developer, founder and teacher. I build software that helps people <em>make things</em>, and I teach kids to do the same.</p>
+    <p class="hero__lede">I build software people <em>actually use</em>, and I teach kids to write their own.</p>
     <a class="cue mono" href="#work"><span class="cue__line"></span>Scroll</a>
     <p class="fig mono mute">Fig. 00 — Sony PSP-1000, 2004.<br>Drag it. Press its buttons.</p>
   </div>
@@ -411,7 +413,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     <div class="work__track" id="track">
       <div class="panel panel--intro">
         <h2>Selected<br><em>projects</em><sup>(02)</sup></h2>
-        <p>Two things I've built and run: a platform with a thousand users and a coding program for younger students.</p>
+        <p>Two things I started from zero and still run: a planning tool with 1,000+ signups, and a coding program where every student passed the AP exam with a 4 or 5.</p>
       </div>
 
       <article class="panel panel--high" data-i="1">
@@ -423,7 +425,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <span class="panel__idx mono">01 / 02</span>
           <h3 class="panel__title">Launch<em>OS</em></h3>
           <dl class="specs mono"><dt>Year</dt><dd>2025</dd><dt>Type</dt><dd>AI product platform</dd><dt>Role</dt><dd>Founder, developer</dd><dt>Stack</dt><dd>React, Vite, Tailwind, Three.js, Base44, InvokeLLM</dd></dl>
-          <p class="panel__desc">An AI-powered workspace for planning, organizing and building software projects. It turns a rough idea into tasks, workflows and next steps. More than 1,000 people signed up after it launched in June 2026.</p>
+          <p class="panel__desc">An AI workspace that takes a rough idea and breaks it into tasks, dependencies and a clear next step. I designed it, built it and shipped it. Over 1,000 people signed up after it launched in June 2026.</p>
           <a class="lnk mono" href="https://launch-os.base44.app" target="_blank" rel="noopener">Open LaunchOS <span>↗</span></a>
         </div>
       </article>
@@ -437,7 +439,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <span class="panel__idx mono">02 / 02</span>
           <h3 class="panel__title">Byte<em>Bridge</em></h3>
           <dl class="specs mono"><dt>Year</dt><dd>2024 — now</dd><dt>Type</dt><dd>Teaching, curriculum</dd><dt>Role</dt><dd>Founder, instructor</dd></dl>
-          <p class="panel__desc">A coding program I founded and run on my own. I write project-based lessons in JavaScript and Java for more than 30 students, adjusted to each one's level. Every student scored a 4 or 5 on the AP CSA or AP CSP exam.</p>
+          <p class="panel__desc">A coding program I founded and run myself. I write the lessons, in JavaScript and Java, around projects instead of worksheets, and pitch each one to the student in front of me. 30+ students so far. Every one scored a 4 or 5 on AP CSA or AP CSP.</p>
         </div>
       </article>
     </div>
@@ -457,17 +459,17 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <span class="panel__idx mono">01 / 06</span>
       <h3 class="award__title">Space <em>Apps</em></h3>
       <dl class="specs mono"><dt>Year</dt><dd>2025</dd><dt>Event</dt><dd>NASA Space Apps Challenge</dd><dt>Award</dt><dd>Best Use of Art &amp; Technology</dd></dl>
-      <p class="panel__desc">NASA's International Space Apps Challenge, Dallas location. Our team won the local award for Best Use of Art &amp; Technology.</p>
+      <p class="panel__desc">NASA's International Space Apps Challenge, Dallas. Our team took the local award for Best Use of Art &amp; Technology.</p>
     </article>
     <article class="award award--low" id="aw-anim">
       <figure class="award__fig">
-        <div class="award__img"><span class="panel__corner mono">Fig. 04 — Onion skin, 13 frames</span><canvas data-gen="bounce"></canvas></div>
-        <figcaption class="mono mute"><span>Squash, stretch, repeat.</span><span>22nd globally</span></figcaption>
+        <div class="award__img"><span class="panel__corner mono">Fig. 04 — Cleanup run, in ASCII</span><canvas data-gen="boat"></canvas></div>
+        <figcaption class="mono mute"><span>One monospace font. No images.</span><span>22nd globally</span></figcaption>
       </figure>
       <span class="panel__idx mono">02 / 06</span>
       <h3 class="award__title">Out&shy;standing <em>Animation</em></h3>
       <dl class="specs mono"><dt>Year</dt><dd>2021</dd><dt>Event</dt><dd>Int'l Kids' Coding Competition</dd><dt>Award</dt><dd>Outstanding Animation, 22nd globally</dd></dl>
-      <p class="panel__desc">The International Kids' Coding Competition gave my entry its Outstanding Animation Award. It placed 22nd in the world. It was the first thing I made that moved.</p>
+      <p class="panel__desc">My entry was an animation about saving the ocean. It won the Outstanding Animation Award at the International Kids' Coding Competition and placed 22nd in the world. It was the first thing I ever made move.</p>
     </article>
   </div>
   <div class="block ledger" id="ledger">
@@ -522,9 +524,9 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     <div>
       <div class="block">
         <div class="block__h mono"><span>Work</span><span>03</span></div>
-        <div class="row"><span class="yr">2026 —</span><h3>Code Coach<small>TheCoderSchool</small></h3><p>Mentor students ages 7 to 10 in programming, game development and computational thinking through one-on-one projects and debugging challenges.</p></div>
-        <div class="row"><span class="yr">2025 —</span><h3>Founder, developer<small>LaunchOS</small></h3><p>Designed and built an AI project planning platform. <strong>1,000+ signups</strong> since June 2026.</p></div>
-        <div class="row"><span class="yr">2024 —</span><h3>Founder, instructor<small>ByteBridge</small></h3><p>Run a coding program for <strong>30+ students</strong> in JavaScript and Java. 100% scored 4 or above on AP CSA / AP CSP.</p></div>
+        <div class="row"><span class="yr">2026 —</span><h3>Code Coach<small>TheCoderSchool</small></h3><p>Teach kids ages 7 to 10 to code, one-on-one: games, small projects, and the habit of finding their own bugs.</p></div>
+        <div class="row"><span class="yr">2025 —</span><h3>Founder, developer<small>LaunchOS</small></h3><p>Designed, built and launched an AI project planner. <strong>1,000+ signups</strong> since June 2026.</p></div>
+        <div class="row"><span class="yr">2024 —</span><h3>Founder, instructor<small>ByteBridge</small></h3><p>Teach <strong>30+ students</strong> JavaScript and Java. <strong>100%</strong> scored 4 or 5 on AP CSA / AP CSP.</p></div>
       </div>
       <div class="block">
         <div class="block__h mono"><span>Study</span><span>03</span></div>
@@ -767,39 +769,96 @@ function genPlanet() {
   };
 }
 
-function genBounce() {
+function genBoat() {
+  // A cleanup boat on an ASCII sea, dragging a net through drifting debris.
+  const BOAT = [
+    '          |>',
+    '         /|\\',
+    '        / | \\',
+    '       /  |  \\',
+    '      /   |   \\',
+    '     /____|____\\',
+    '   ________|________',
+    '   \\  o   o   o   /',
+    '    \\_____________/'
+  ];
+  const RAMP = ' .,:-~=+';
+  const DEB = 'o*°%o~';
+  const hash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
   return (x, w, h, t, p) => {
     x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
-    const u = Math.min(w, h) / 600, g = h * .76, r = h * .065, x0 = w * .1, x1 = w * .9, H = h * .5, nb = 4;
-    x.fillStyle = p.fg; x.fillRect(w * .05, g, w * .9, 1.2 * u);
-    const pos = (s) => {
-      const k = Math.min(nb - 1, Math.floor(s * nb)), f = s * nb - k, amp = H * Math.pow(.62, k);
-      const y = g - r - amp * 4 * f * (1 - f), vy = amp * 4 * (1 - 2 * f);
-      return [lerp(x0, x1, s), y, vy / H, g - r - y];
-    };
-    const ph = (t * .1) % 1, frames = 13;
-    for (let k = frames - 1; k >= 0; k--) {
-      const s = ph - k * .022; if (s < 0) continue;
-      const [bx, by, vy, hgt] = pos(s);
-      let sxs = 1, sys = 1;
-      if (hgt < r * .25) { sxs = 1.28; sys = .74; } else { const st = Math.min(.3, Math.abs(vy) * .18); sxs = 1 - st; sys = 1 + st; }
-      x.save(); x.translate(bx, by + r * (1 - sys)); x.scale(sxs, sys);
-      x.beginPath(); x.arc(0, 0, r, 0, 7);
-      if (k === 0) { x.fillStyle = p.fg; x.fill(); }
-      else { x.strokeStyle = alpha(p.fg, .55 - k * .038); x.lineWidth = u / Math.max(sxs, sys); x.stroke(); }
-      x.restore();
-      if (k === 0) { x.fillStyle = alpha(p.fg, .15); x.beginPath(); x.ellipse(bx, g + 3 * u, r * (1.1 - Math.min(.8, hgt / H)), 3 * u, 0, 0, 7); x.fill(); }
+    const u = Math.min(w, h) / 600, fsz = Math.max(8, Math.round(12 * u));
+    x.font = `500 ${fsz}px ${MONO}`; x.textBaseline = 'top'; x.textAlign = 'left';
+    const cw = x.measureText('M').width || fsz * .6, lh = fsz * 1.18;
+    const cols = Math.ceil(w / cw), rows = Math.ceil(h / lh);
+    const base = rows * .6;
+    const surf = (c) => base + .85 * Math.sin(c * .19 + t * 1.7) + .5 * Math.sin(c * .071 - t * .8 + 1.3);
+    // three layers: dim water, full ink, accent
+    const L = [[], [], []];
+    for (let r = 0; r < rows; r++) for (let l = 0; l < 3; l++) L[l].push(new Array(cols).fill(' '));
+    const put = (l, c, r, ch) => { c |= 0; r |= 0; if (c < 0 || r < 0 || c >= cols || r >= rows) return; for (let q = 0; q < 3; q++) L[q][r][c] = ' '; L[l][r][c] = ch; };
+
+    // sky: a few stars, two gulls, an ordered moon
+    for (let r = 0; r < base - 2; r++) for (let c = 0; c < cols; c++) {
+      const hs = hash(c, r);
+      if (hs < .012 && Math.sin(t * 1.3 + hs * 900) > -.2) put(0, c, r, hs < .004 ? '+' : '.');
     }
-    // timeline
-    const f = Math.floor(ph * 24);
-    x.font = `${10 * u}px ${MONO}`; x.textBaseline = 'top';
-    for (let i = 0; i < 24; i++) {
-      const tx = w * .05 + (w * .9) * i / 23;
-      x.fillStyle = i === f ? p.acc : alpha(p.fg, .4);
-      x.fillRect(tx, h * .86, 1.2 * u, i % 6 ? 6 * u : 12 * u);
+    const mx = cols * .78, my = rows * .2, mr = Math.max(3, rows * .09);
+    for (let r = Math.floor(my - mr); r <= my + mr; r++) for (let c = Math.floor(mx - mr * 2.2); c <= mx + mr * 2.2; c++) {
+      const dx = (c - mx) / 2.05, dy = r - my, d = Math.hypot(dx, dy) / mr;
+      if (d < 1) put(2, c, r, '@%#*+=-:.'[Math.min(8, (d * d * 9) | 0)]);
     }
-    x.fillStyle = p.fg; x.fillText('F ' + String(f + 1).padStart(3, '0') + ' / 024', w * .05, h * .9);
-    x.textAlign = 'right'; x.fillText('24 FPS', w * .95, h * .9); x.textAlign = 'left';
+    for (let g = 0; g < 2; g++) {
+      const gx = ((t * (2.2 + g) + g * cols * .45) % (cols + 10)) - 5, gy = rows * (.14 + g * .1) + Math.sin(t * 2 + g) * .6;
+      put(1, gx, gy, (t * 4 + g) % 2 < 1 ? 'v' : '-');
+    }
+
+    // water
+    for (let c = 0; c < cols; c++) {
+      const sy = surf(c), sr = Math.round(sy), sl = surf(c + 1) - surf(c - 1);
+      put(1, c, sr, sl < -.45 ? '/' : sl > .45 ? '\\' : Math.abs(sy - sr) < .18 && sl > -.1 && sl < .1 ? '~' : '-');
+      for (let r = sr + 1; r < rows; r++) {
+        const dep = (r - sy) / (rows - base);
+        const v = .5 + .5 * Math.sin(c * .33 + r * .8 - t * 1.4 + Math.sin(r * .45 + c * .05 + t * .6) * 2.2);
+        const i = Math.round(v * (RAMP.length - 1) * (1 - dep * .75) * (hash(c, r) * .5 + .7));
+        if (i > 0) put(0, c, r, RAMP[Math.min(RAMP.length - 1, i)]);
+      }
+    }
+
+    // boat rides the swell
+    const bw = BOAT[BOAT.length - 2].length, bx = Math.round(cols * .44 - bw / 2), mid = bx + bw / 2;
+    const keel = Math.round(surf(mid)) + 1, top = keel - BOAT.length + 1;
+    BOAT.forEach((ln, i) => { for (let j = 0; j < ln.length; j++) if (ln[j] !== ' ') put(ln[j] === '>' ? 2 : 1, bx + j, top + i, ln[j]); });
+    // tow line and net, astern (to the left: she's heading right)
+    const sx = bx + 4, sy = keel;
+    for (let k = 1; k <= 4; k++) put(1, sx - k * 1.6, sy + k, '/');
+    const nx = Math.round(sx - 4 * 1.6) - 7, ny = sy + 5, sway = Math.round(Math.sin(t * 1.1));
+    ['.--.', '{ # # # #}', ' \# # # /', "  '----'"].forEach((ln, i) => { for (let j = 0; j < ln.length; j++) if (ln[j] !== ' ') put(1, nx + j + (i ? sway : 0), ny + i, ln[j]); });
+
+    // debris drifts in from the right; anything that reaches the net is caught
+    const span = cols + 20, netR = nx + 10;
+    let caught = 0;
+    for (let d = 0; d < 9; d++) {
+      const v = 3.2 + hash(d, 3) * 2.4, prog = t * v + hash(d, 7) * span;
+      caught += Math.floor(prog / span);
+      const c = cols + 10 - (prog % span);
+      if (c < netR) continue;
+      const depth = 1 + Math.floor(hash(d, 9) * 4), r = Math.round(surf(c)) + depth;
+      if (c > bx - 1 && c < bx + bw && r <= keel) continue;
+      put(2, c, r, DEB[d % DEB.length]);
+    }
+
+    const cols3 = [alpha(p.fg, .5), p.fg, p.acc];
+    for (let l = 0; l < 3; l++) {
+      x.fillStyle = cols3[l];
+      for (let r = 0; r < rows; r++) { const ln = L[l][r].join(''); if (ln.trim()) x.fillText(ln, 0, r * lh); }
+    }
+    // caption strip
+    const pad = 14 * u; x.font = `${Math.max(8, 10 * u)}px ${MONO}`;
+    x.fillStyle = p.bg; x.fillRect(0, h - 30 * u, w, 30 * u);
+    x.fillStyle = p.fg; x.textBaseline = 'middle';
+    x.fillText('NETTED ' + String(caught).padStart(4, '0'), pad, h - 15 * u);
+    x.textAlign = 'right'; x.fillText('HEADING 090° · CLEANUP RUN', w - pad, h - 15 * u); x.textAlign = 'left';
   };
 }
 
@@ -888,7 +947,7 @@ function genStrings() {
   return draw;
 }
 
-const GENS = { launch: genLaunch, bridge: genBridge, planet: genPlanet, bounce: genBounce, rank: genRank, voice: genVoice };
+const GENS = { launch: genLaunch, bridge: genBridge, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
 
 /* ---------- plate runner ---------- */
 const plates = [];
@@ -916,7 +975,7 @@ const CH = [
   { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'launch', i: 1 },
   { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'bridge', i: 2 },
   { t: 'Space Apps', y: '2025', c: 'AWARD', g: 'planet', el: 'aw-space' },
-  { t: 'Animation', y: '2021', c: 'AWARD', g: 'bounce', el: 'aw-anim' }
+  { t: 'Ocean', y: '2021', c: 'AWARD', g: 'boat', el: 'aw-anim' }
 ];
 CH.forEach(c => { if (c.g) c.draw = GENS[c.g](); });
 const SCR = document.createElement('canvas'); SCR.width = 960; SCR.height = 544;
@@ -1067,23 +1126,170 @@ function chromeTick() {
   });
 }
 
-// cursor
+// cursor: creamer. A short viscous chain follows the pointer and sheds
+// drops when it moves fast; near a headline it pulls a thread out to the
+// letters and takes on their colour. Rendered as metaballs in WebGL.
 const cur = document.getElementById('cur'), curLbl = document.getElementById('curLbl');
-const ring = cur.firstElementChild, dot = cur.lastElementChild;
-const M = { x: innerWidth / 2, y: innerHeight / 2, rx: innerWidth / 2, ry: innerHeight / 2, nx: 0, ny: 0 };
+const M = { x: innerWidth / 2, y: innerHeight / 2, nx: 0, ny: 0, seen: false, out: false, big: false, link: false };
+function hoverAt(el) {
+  const big = el && el.closest('[data-cursor]');
+  M.big = !!big; M.link = !big && !!(el && el.closest('a,button'));
+  if (big) curLbl.textContent = big.dataset.cursor;
+}
 addEventListener('pointermove', (e) => {
   M.x = e.clientX; M.y = e.clientY; M.nx = e.clientX / innerWidth * 2 - 1; M.ny = e.clientY / innerHeight * 2 - 1;
-  const big = e.target.closest('[data-cursor]');
-  const link = !big && e.target.closest('a,button');
-  cur.classList.toggle('is-big', !!big); cur.classList.toggle('is-link', !!link);
-  if (big) curLbl.textContent = big.dataset.cursor;
+  if (e.pointerType === 'mouse') { M.seen = true; M.out = false; }
+  hoverAt(e.target);
 }, { passive: true });
+addEventListener('scroll', () => { if (M.seen) hoverAt(document.elementFromPoint(M.x, M.y)); }, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { M.out = true; });
 SS.M = M;
-function cursorTick() {
-  M.rx = lerp(M.rx, M.x, .16); M.ry = lerp(M.ry, M.y, .16);
-  dot.style.transform = `translate3d(${M.x}px,${M.y}px,0)`;
-  ring.style.transform = `translate3d(${M.rx}px,${M.ry}px,0)`;
-}
+
+const Fluid = (() => {
+  const none = { tick() {} };
+  if (!matchMedia('(pointer: fine)').matches) return none;
+  const cv = document.getElementById('fluid'), inkCv = document.getElementById('fluidInk');
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, antialias: false, alpha: true });
+  if (!gl) return none;
+  const MAX = 56;
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision mediump float;uniform vec3 B[${MAX}];uniform int N;uniform float H;
+void main(){vec2 q=vec2(gl_FragCoord.x,H-gl_FragCoord.y);float f=0.;
+for(int i=0;i<${MAX};i++){if(i>=N)break;vec2 d=q-B[i].xy;float R=B[i].z*2.;float t=1.-dot(d,d)/(R*R);if(t>0.)f+=t*t*t;}
+float a=smoothstep(.39,.45,f);gl_FragColor=vec4(a,a,a,a);}`;
+  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
+  let prog;
+  try { prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw 0; }
+  catch (err) { return none; }
+  gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uB = gl.getUniformLocation(prog, 'B'), uN = gl.getUniformLocation(prog, 'N'), uH = gl.getUniformLocation(prog, 'H');
+  const ink = inkCv.getContext('2d');
+  gl.enable(gl.SCISSOR_TEST); gl.clearColor(0, 0, 0, 0);
+  root.classList.add('has-fluid');
+
+  let dpr = 1, W = 0, H = 0;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+    cv.width = inkCv.width = Math.round(W * dpr); cv.height = inkCv.height = Math.round(H * dpr);
+    gl.viewport(0, 0, cv.width, cv.height); gl.scissor(0, 0, cv.width, cv.height); gl.clear(gl.COLOR_BUFFER_BIT);
+  };
+  size(); addEventListener('resize', size);
+
+  // headlines the creamer can latch onto
+  const heads = [...document.querySelectorAll('.hero__name .ln>span, h2, .panel__title, .award__title')];
+  const onScreen = new Set();
+  const io = new IntersectionObserver((es) => es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)), { rootMargin: '150px' });
+  heads.forEach(h => io.observe(h));
+  const range = document.createRange();
+  function nearestText(px, py) {
+    let best = null, bd = 1e9;
+    for (const el of onScreen) {
+      range.selectNodeContents(el);
+      for (const r of range.getClientRects()) {
+        if (r.width < 4 || r.height < 4) continue;
+        // line boxes run a little loose around display type; pull them in
+        const t = r.top + r.height * .14, b = r.bottom - r.height * .1;
+        const cx = clamp(px, r.left, r.right), cy = clamp(py, t, b);
+        const d = Math.hypot(px - cx, py - cy);
+        if (d < bd) { bd = d; best = { x: cx, y: cy, d, r: { l: r.left, t, rr: r.right, b } }; }
+      }
+    }
+    return best;
+  }
+
+  const NT = reduce ? 1 : 12;
+  const tr = Array.from({ length: NT }, () => ({ x: M.x, y: M.y }));
+  const hv = { x: 0, y: 0 };
+  const drops = [];
+  let rHead = 0, k = 0, ax = 0, ay = 0, fresh = true, B = new Float32Array(MAX * 3), lastBox = null;
+
+  function tick(t) {
+    const visible = M.seen && !M.out;
+    // latch onto nearby type (type wins over the PSP's drag zone, which overlaps the name)
+    const D = 130, near = visible ? nearestText(M.x, M.y) : null;
+    const latch = near && near.d < D, big = M.big && !latch;
+    cur.classList.toggle('is-big', big);
+    const rT = !visible ? 0 : big ? 30 : M.link ? 5 : 8;
+    rHead = lerp(rHead, rT, .14);
+
+    // head: a damped spring, so it overshoots a touch and settles like liquid
+    const h = tr[0];
+    if (reduce) { h.x = M.x; h.y = M.y; }
+    else { hv.x = (hv.x + (M.x - h.x) * .2) * .66; hv.y = (hv.y + (M.y - h.y) * .2) * .66; h.x += hv.x; h.y += hv.y; }
+    for (let i = 1; i < NT; i++) { tr[i].x = lerp(tr[i].x, tr[i - 1].x, .38); tr[i].y = lerp(tr[i].y, tr[i - 1].y, .38); }
+
+    const speed = Math.hypot(hv.x, hv.y);
+    if (!reduce && visible && speed > 16 && drops.length < 8 && Math.random() < .25) {
+      const s = tr[3 + (Math.random() * 6 | 0)], a = Math.atan2(hv.y, hv.x) + Math.PI / 2 * (Math.random() < .5 ? 1 : -1);
+      drops.push({ x: s.x, y: s.y, vx: hv.x * .15 + Math.cos(a) * 1.2, vy: hv.y * .15 + Math.sin(a) * 1.2, r: 2 + Math.random() * 2.2, life: 1 });
+    }
+
+    const kT = latch ? clamp(1 - near.d / D, 0, 1) : 0;
+    k = lerp(k, kT * kT * (3 - 2 * kT), kT > k ? .12 : .08);
+    if (latch) {
+      if (fresh) { ax = h.x; ay = h.y; fresh = false; }
+      // aim a little inside the line box so the thread lands on the letters
+      const R = near.r, cx = (R.l + R.rr) / 2, cy = (R.t + R.b) / 2, ins = Math.min(26, (R.b - R.t) * .08);
+      const tx = near.x + Math.sign(cx - near.x) * Math.min(ins, Math.abs(cx - near.x)), ty = near.y + Math.sign(cy - near.y) * Math.min(ins, Math.abs(cy - near.y));
+      ax = lerp(ax, tx, .16); ay = lerp(ay, ty, .16);
+    }
+    if (k < .01) fresh = true;
+
+    let n = 0;
+    const push = (x, y, r) => { if (n >= MAX || r < .4) return; B[n * 3] = x * dpr; B[n * 3 + 1] = y * dpr; B[n * 3 + 2] = r * dpr; n++; };
+    for (let i = 0; i < NT; i++) {
+      const wob = reduce ? 1 : 1 + .09 * Math.sin(t * 3.1 + i * 1.7);
+      push(tr[i].x, tr[i].y, rHead * (i ? .92 - .55 * i / NT : 1) * wob);
+    }
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i]; d.x += d.vx; d.y += d.vy; d.vx *= .93; d.vy = d.vy * .93 + .05; d.life -= .035;
+      if (d.life <= 0) { drops.splice(i, 1); continue; }
+      push(d.x, d.y, d.r * Math.sqrt(d.life) * (rHead / 8));
+    }
+    if (k > .01 && !fresh) {
+      // a thread from the drop to the letters: fat at both ends, thin in the middle
+      const dx = ax - h.x, dy = ay - h.y, len = Math.hypot(dx, dy), rb = 8 * k;
+      const steps = clamp(Math.ceil(len / Math.max(2.5, rb * .75)), 2, 30);
+      const px = -dy / (len || 1), py = dx / (len || 1), sag = reduce ? 0 : Math.sin(t * 2.2) * 5 * k;
+      for (let j = 1; j < steps; j++) {
+        const s = j / steps, neck = .5 + .5 * Math.pow(Math.abs(2 * s - 1), 2), bow = Math.sin(Math.PI * s) * sag;
+        push(h.x + dx * s + px * bow, h.y + dy * s + py * bow, rb * neck);
+      }
+      push(ax, ay, 13 * k);
+      push(ax + 9 * k, ay + 2, 8 * k); push(ax - 9 * k, ay - 1, 7 * k);
+    }
+
+    // only shade the pixels the drop can reach
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let i = 0; i < n; i++) { const R = B[i * 3 + 2] * 2; x0 = Math.min(x0, B[i * 3] - R); y0 = Math.min(y0, B[i * 3 + 1] - R); x1 = Math.max(x1, B[i * 3] + R); y1 = Math.max(y1, B[i * 3 + 1] + R); }
+    const box = n ? { x: Math.max(0, x0 | 0), y: Math.max(0, y0 | 0), x1: Math.min(cv.width, Math.ceil(x1)), y1: Math.min(cv.height, Math.ceil(y1)) } : null;
+    const clr = lastBox ? lastBox : box;
+    if (clr) {
+      const u = box && lastBox ? { x: Math.min(box.x, lastBox.x), y: Math.min(box.y, lastBox.y), x1: Math.max(box.x1, lastBox.x1), y1: Math.max(box.y1, lastBox.y1) } : clr;
+      gl.scissor(u.x, cv.height - u.y1, Math.max(0, u.x1 - u.x), Math.max(0, u.y1 - u.y)); gl.clear(gl.COLOR_BUFFER_BIT);
+      ink.clearRect(u.x, u.y, u.x1 - u.x, u.y1 - u.y);
+    }
+    if (box && box.x1 > box.x && box.y1 > box.y) {
+      gl.scissor(box.x, cv.height - box.y1, box.x1 - box.x, box.y1 - box.y);
+      gl.uniform3fv(uB, B); gl.uniform1i(uN, n); gl.uniform1f(uH, cv.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (k > .01) {
+        const bw = box.x1 - box.x, bh = box.y1 - box.y;
+        ink.globalCompositeOperation = 'source-over'; ink.drawImage(cv, box.x, box.y, bw, bh, box.x, box.y, bw, bh);
+        ink.globalCompositeOperation = 'source-in'; ink.fillStyle = PAL.ink; ink.fillRect(box.x, box.y, bw, bh);
+      }
+    }
+    lastBox = box;
+    const c = clamp((k - .12) / .3, 0, 1), cs = c * c * (3 - 2 * c);
+    cur.style.opacity = 1 - cs; inkCv.style.opacity = cs;
+    curLbl.style.transform = `translate3d(${h.x}px,${h.y}px,0) translate(-50%,-50%)`;
+  }
+  return { tick };
+})();
+function cursorTick() { Fluid.tick(T); }
 
 // strings: pluck on hover/tap
 const sc = document.getElementById('strings');
@@ -1128,12 +1334,12 @@ copyBtn.onclick = async () => {
    THEME (invert)
    ============================================================ */
 const inv = document.getElementById('invert');
-try { const s = localStorage.getItem('ss-theme'); if (s) root.dataset.theme = s; } catch (e) {}
+try { const s = localStorage.getItem('ss-roast'); if (s) root.dataset.theme = s; } catch (e) {}
 readPal();
-const effective = () => root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const effective = () => root.dataset.theme || 'dark';
 inv.onclick = (e) => {
   const next = effective() === 'dark' ? 'light' : 'dark';
-  const apply = () => { root.dataset.theme = next; readPal(); plates.forEach(p => p.drawn = false); try { localStorage.setItem('ss-theme', next); } catch (err) {} };
+  const apply = () => { root.dataset.theme = next; readPal(); plates.forEach(p => p.drawn = false); try { localStorage.setItem('ss-roast', next); } catch (err) {} };
   if (document.startViewTransition && !reduce) {
     const x = e.clientX || innerWidth - 60, y = e.clientY || 30, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const vt = document.startViewTransition(apply);
@@ -1141,7 +1347,6 @@ inv.onclick = (e) => {
       { duration: 1000, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
   } else apply();
 };
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readPal(); plates.forEach(p => p.drawn = false); });
 
 /* ============================================================
    AMBIENT SOUND — a slow ii–V–I–vi pad with a bass root
