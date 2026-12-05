@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#2a1b13;color:#efe4d2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#1c120c;color:#efe4d2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sheila Sil</title>
 <meta name="description" content="Sheila Sil — developer, founder and teacher in Katy, Texas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9,11 +9,11 @@
    Full-bleed plates, thin-weight condensed display type that breaks the
    gutter, mono captions like film-edge markings. One accent: caramel. */
 :root{
-  --paper:#2a1b13;
+  --paper:#1c120c;
   --ink:#efe4d2;
-  --mute:#a8927b;
-  --line:#4a3427;
-  --plate:#352419;
+  --mute:#a38d76;
+  --line:#3b2a1f;
+  --plate:#271a12;
   --accent:#e3a466;
   color-scheme:dark;
   --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -23,7 +23,7 @@
   --ease:cubic-bezier(.19,1,.22,1);
   --ease-io:cubic-bezier(.7,0,.2,1);
 }
-:root[data-theme="light"]{--paper:#efe6d8;--ink:#2a1b13;--mute:#80695a;--line:#d3c4b0;--plate:#e5d9c7;--accent:#a8602a;color-scheme:light}
+:root[data-theme="light"]{--paper:#efe6d8;--ink:#1c120c;--mute:#80695a;--line:#d3c4b0;--plate:#e5d9c7;--accent:#a8602a;color-scheme:light}
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -413,19 +413,19 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     <div class="work__track" id="track">
       <div class="panel panel--intro">
         <h2>Selected<br><em>projects</em><sup>(02)</sup></h2>
-        <p>Two things I started from zero and still run: a planning tool with 1,000+ signups, and a coding program where every student passed the AP exam with a 4 or 5.</p>
+        <p>Two things I started from zero and still run: a planning tool that hit 1,000+ users in four months, and a tutoring program where every AP student scored a 4 or 5.</p>
       </div>
 
       <article class="panel panel--high" data-i="1">
         <figure class="panel__fig" data-cursor="visit">
           <a class="panel__img" href="https://launch-os.base44.app" target="_blank" rel="noopener" aria-label="Open LaunchOS"><span class="panel__corner mono">Fig. 01 — Task graph</span><canvas data-gen="launch"></canvas></a>
-          <figcaption class="mono mute"><span>Every node is a task; every edge a dependency.</span><span>Live</span></figcaption>
+          <figcaption class="mono mute"><span>Every node is a task; every edge a dependency.</span><span>1,000+ users</span></figcaption>
         </figure>
         <div class="panel__text">
           <span class="panel__idx mono">01 / 02</span>
           <h3 class="panel__title">Launch<em>OS</em></h3>
-          <dl class="specs mono"><dt>Year</dt><dd>2025</dd><dt>Type</dt><dd>AI product platform</dd><dt>Role</dt><dd>Founder, developer</dd><dt>Stack</dt><dd>React, Vite, Tailwind, Three.js, Base44, InvokeLLM</dd></dl>
-          <p class="panel__desc">An AI workspace that takes a rough idea and breaks it into tasks, dependencies and a clear next step. I designed it, built it and shipped it. Over 1,000 people signed up after it launched in June 2026.</p>
+          <dl class="specs mono"><dt>Year</dt><dd>2025 — now</dd><dt>Type</dt><dd>AI project planner</dd><dt>Role</dt><dd>Founder, solo developer</dd><dt>Stack</dt><dd>React, Vite, Tailwind, shadcn/ui, Three.js, Framer Motion, LLM API, Base44</dd><dt>Ads</dt><dd>$0</dd></dl>
+          <p class="panel__desc">Give it a raw idea and it hands back a roadmap: milestones, tasks, what to do next. I built the prompting pipeline that does the splitting, then shipped 50+ features on my own, picked from user feedback. Users said planning went from 85% of their project time to 20%. It reached 1,000+ users in four months through YouTube, Reddit, Devpost and LinkedIn, with nothing spent on ads.</p>
           <a class="lnk mono" href="https://launch-os.base44.app" target="_blank" rel="noopener">Open LaunchOS <span>↗</span></a>
         </div>
       </article>
@@ -433,13 +433,13 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <article class="panel panel--flip panel--low" data-i="2">
         <figure class="panel__fig">
           <div class="panel__img"><span class="panel__corner mono">Fig. 02 — Suspension, in code</span><canvas data-gen="bridge"></canvas></div>
-          <figcaption class="mono mute"><span>JavaScript and Java, carried across.</span><span>30+ students</span></figcaption>
+          <figcaption class="mono mute"><span>JavaScript and Java, carried across.</span><span>30+ students, by referral</span></figcaption>
         </figure>
         <div class="panel__text">
           <span class="panel__idx mono">02 / 02</span>
           <h3 class="panel__title">Byte<em>Bridge</em></h3>
-          <dl class="specs mono"><dt>Year</dt><dd>2024 — now</dd><dt>Type</dt><dd>Teaching, curriculum</dd><dt>Role</dt><dd>Founder, instructor</dd></dl>
-          <p class="panel__desc">A coding program I founded and run myself. I write the lessons, in JavaScript and Java, around projects instead of worksheets, and pitch each one to the student in front of me. 30+ students so far. Every one scored a 4 or 5 on AP CSA or AP CSP.</p>
+          <dl class="specs mono"><dt>Year</dt><dd>2024 — now</dd><dt>Type</dt><dd>CS tutoring, curriculum</dd><dt>Role</dt><dd>Founder, instructor</dd><dt>Revenue</dt><dd>$2K+</dd></dl>
+          <p class="panel__desc">A computer science tutoring program I founded and teach. I wrote the curriculum: project-based Java and JavaScript, from a first line of code up to AP level. It grew to 30+ students on referrals alone. Every student who took AP CSA or AP CSP scored a 4 or 5.</p>
         </div>
       </article>
     </div>
@@ -510,6 +510,18 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
         <dl class="specs mono"><dt>Year</dt><dd>2025</dd><dt>Event</dt><dd>TSA Coding</dd><dt>Level</dt><dd>Regionals</dd><dt>Result</dt><dd>Placed 2nd</dd></dl>
       </div></div></div>
     </div>
+    <div class="aw" data-pitch="73.42">
+      <button class="aw__row" aria-expanded="false" aria-controls="aw-b6">
+        <span class="aw__y mono">2025</span>
+        <span class="aw__t"><b>TSA Dragster</b><small class="mono">Regionals</small></span>
+        <span class="aw__r"><span class="aw__n" data-rank="3">03</span><sup class="mono">rd</sup></span>
+        <span class="aw__x" aria-hidden="true"></span>
+      </button>
+      <div class="aw__b" id="aw-b6" role="region"><div class="aw__in"><div class="aw__grid">
+        <div class="aw__plate"><canvas data-gen="rank" data-rank="3"></canvas></div>
+        <dl class="specs mono"><dt>Year</dt><dd>2025</dd><dt>Event</dt><dd>TSA Dragster</dd><dt>Level</dt><dd>Regionals</dd><dt>Result</dt><dd>Placed 3rd</dd></dl>
+      </div></div></div>
+    </div>
   </div>
 </section>
 
@@ -519,18 +531,24 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   <div class="record">
     <aside class="record__side">
       <h2>The<br><em>record.</em></h2>
-      <p>Work and study, newest first.</p>
+      <p>Work, study and certifications, newest first.</p>
     </aside>
     <div>
       <div class="block">
         <div class="block__h mono"><span>Work</span><span>03</span></div>
-        <div class="row"><span class="yr">2026 —</span><h3>Code Coach<small>TheCoderSchool</small></h3><p>Teach kids ages 7 to 10 to code, one-on-one: games, small projects, and the habit of finding their own bugs.</p></div>
-        <div class="row"><span class="yr">2025 —</span><h3>Founder, developer<small>LaunchOS</small></h3><p>Designed, built and launched an AI project planner. <strong>1,000+ signups</strong> since June 2026.</p></div>
-        <div class="row"><span class="yr">2024 —</span><h3>Founder, instructor<small>ByteBridge</small></h3><p>Teach <strong>30+ students</strong> JavaScript and Java. <strong>100%</strong> scored 4 or 5 on AP CSA / AP CSP.</p></div>
+        <div class="row"><span class="yr">2026 —</span><h3>Code Coach<small>theCoderSchool</small></h3><p>Coach <strong>~20 kids</strong>, ages 7 to 10, one-on-one every week, from their first program to a finished game. Debugging gets taught as a skill, through hands-on challenges.</p></div>
+        <div class="row"><span class="yr">2025 —</span><h3>Founder, solo developer<small>LaunchOS</small></h3><p>Built and launched an AI project planner. <strong>1,000+ users in 4 months</strong> on $0 of paid marketing. Planning time cut from <strong>85% to 20%</strong> of a project.</p></div>
+        <div class="row"><span class="yr">2024 —</span><h3>Founder, instructor<small>ByteBridge</small></h3><p>Wrote Java and JavaScript curricula from beginner to AP. <strong>30+ students</strong> by referral, <strong>$2K+</strong> in revenue. <strong>100%</strong> of AP takers scored a 4 or 5.</p></div>
       </div>
       <div class="block">
-        <div class="block__h mono"><span>Study</span><span>03</span></div>
-        <div class="row"><span class="yr">2025 — 29</span><h3>Seven Lakes High School<small>GPA 4.2 weighted</small></h3><p>AP CSA, AP CSP, Unity Game Dev. Computer Science Honor Society, UIL CS, Girls Who Code, TSA (2× state finalist in Coding and Dragster).</p></div>
+        <div class="block__h mono"><span>Study</span><span>01</span></div>
+        <div class="row"><span class="yr">2025 — 29</span><h3>Seven Lakes High School<small>GPA 4.2 weighted</small></h3><p>AP CSA, AP CSP, Unity Game Development. Founder and president of the STEM Racing Club (F1 in Schools). Officer in Girls Who Code. Mu Alpha Theta, Computer Science Honor Society, UIL Computer Science, TSA (2× state finalist).</p></div>
+      </div>
+      <div class="block">
+        <div class="block__h mono"><span>Certifications</span><span>05</span></div>
+        <div class="row"><span class="yr">2026</span><h3>Agents and Workflows<small>OpenAI</small></h3><p>Issued December 2026. Credential 202628780.</p></div>
+        <div class="row"><span class="yr">2026</span><h3>Model Context Protocol: Advanced Topics<small>Anthropic Claude Academy</small></h3><p>Certification.</p></div>
+        <div class="row"><span class="yr">2026</span><h3>Claude with Amazon Bedrock<small>Anthropic Claude Academy</small></h3><p>Certification.</p></div>
         <div class="row"><span class="yr">2026</span><h3>Introduction to AI<small>IBM</small></h3><p>Certification.</p></div>
         <div class="row"><span class="yr">2025</span><h3>Java Foundations<small>Oracle</small></h3><p>Certification.</p></div>
       </div>
@@ -549,11 +567,11 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <div class="portrait__img"><canvas id="strings" aria-label="Four bass strings vibrating. Hover or tap to pluck."></canvas></div>
       <figcaption class="mono mute"><span>Self-portrait as four strings, E A D G.</span><span>Tap to pluck</span></figcaption>
     </figure>
-    <div class="meta meta--a mono"><span class="mute">Languages — code</span><ul><li>Java</li><li>Python</li><li>JavaScript / TypeScript</li></ul></div>
-    <div class="meta meta--b mono"><span class="mute">Tools</span><ul><li>React / Next.js, React Native</li><li>Node.js, Three.js</li><li>Unity, Blender</li><li>Git / GitHub, LLM integration</li></ul></div>
-    <div class="meta meta--c mono"><span class="mute">Languages — spoken</span><ul><li>English, fluent</li><li>Bengali, fluent</li><li>Spanish, professional</li></ul></div>
+    <div class="meta meta--a mono"><span class="mute">Languages — code</span><ul><li>Java</li><li>JavaScript / TypeScript</li><li>Python</li><li>C#</li></ul></div>
+    <div class="meta meta--b mono"><span class="mute">Tools</span><ul><li>React / Next.js, React Native</li><li>Node.js, Tailwind, Three.js</li><li>LLM APIs, prompt design, MCP</li><li>Unity, Blender, OpenSCAD</li><li>Git / GitHub</li></ul></div>
+    <div class="meta meta--c mono"><span class="mute">Languages — spoken</span><ul><li>English, native</li><li>Bengali, native</li><li>Spanish, professional</li></ul></div>
     <div class="meta meta--d mono"><span class="mute">Off the clock</span><ul><li>Electric bass</li><li>Producing R&amp;B</li><li>Table tennis</li><li>Skateboarding</li></ul></div>
-    <div class="meta meta--e mono"><span class="mute">Currently</span><ul><li>Code Coach, TheCoderSchool</li><li>Class of 2029</li></ul></div>
+    <div class="meta meta--e mono"><span class="mute">Currently</span><ul><li>Building LaunchOS</li><li>Code Coach, theCoderSchool</li><li>Class of 2029</li></ul></div>
   </div>
 </section>
 
