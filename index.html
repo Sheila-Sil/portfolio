@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#1c120c;color:#efe4d2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0d0704;color:#efe4d2}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Sheila Sil</title>
 <meta name="description" content="Sheila Sil — developer, founder and teacher in Katy, Texas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -9,11 +9,11 @@
    Full-bleed plates, thin-weight condensed display type that breaks the
    gutter, mono captions like film-edge markings. One accent: caramel. */
 :root{
-  --paper:#1c120c;
+  --paper:#0d0704;
   --ink:#efe4d2;
   --mute:#a38d76;
-  --line:#3b2a1f;
-  --plate:#271a12;
+  --line:#2a1b12;
+  --plate:#170e09;
   --accent:#e3a466;
   color-scheme:dark;
   --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
@@ -192,6 +192,25 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .row h3 small{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--mute);margin-top:6px}
 .row p{margin:0;max-width:52ch}
 .row strong{font-weight:600}
+
+/* github activity */
+.gh{margin-top:0}
+.gh__top{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0 16px;flex-wrap:wrap}
+.gh__total{font-family:var(--f-display);font-variation-settings:"wdth" 62;font-weight:250;font-size:clamp(44px,5vw,80px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gh__total small{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--mute);margin-left:12px;font-weight:400}
+.gh__scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.gh__grid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(9px,1fr);gap:3px;min-width:560px}
+.gh__grid i{aspect-ratio:1;border-radius:2px;background:var(--line);transition:transform .4s var(--ease)}
+.gh__grid i:hover{transform:scale(1.6);position:relative;z-index:1}
+.gh__grid i[data-l="1"]{background:color-mix(in srgb,var(--accent) 32%,var(--line))}
+.gh__grid i[data-l="2"]{background:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.gh__grid i[data-l="3"]{background:color-mix(in srgb,var(--accent) 78%,var(--line))}
+.gh__grid i[data-l="4"]{background:var(--accent)}
+.gh__grid i.pad{visibility:hidden}
+.gh__foot{display:flex;justify-content:space-between;gap:16px;padding:12px 0 22px;border-bottom:1px solid var(--line);font-size:12px;flex-wrap:wrap}
+.gh__key{display:inline-flex;align-items:center;gap:4px}
+.gh__key i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.gh__msg{padding:22px 0}
 
 /* awards */
 .awards__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6vw;margin-top:10vh;align-items:start}
@@ -405,15 +424,15 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <span class="mono">Projects, 2024 — 2026</span>
       <div class="work__ctrl">
         <button class="arrow arrow--prev" id="wPrev" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H1m6-6L1 8l6 6" fill="none" stroke="currentColor"/></svg></button>
-        <span class="work__count" id="wCount">00<small>/02</small></span>
+        <span class="work__count" id="wCount">00<small>/04</small></span>
         <button class="arrow" id="wNext" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" fill="none" stroke="currentColor"/></svg></button>
       </div>
     </div>
     <div class="work__bar"><i id="wBar"></i></div>
     <div class="work__track" id="track">
       <div class="panel panel--intro">
-        <h2>Selected<br><em>projects</em><sup>(02)</sup></h2>
-        <p>Two things I started from zero and still run: a planning tool that hit 1,000+ users in four months, and a tutoring program where every AP student scored a 4 or 5.</p>
+        <h2>Selected<br><em>projects</em><sup>(04)</sup></h2>
+        <p>Four things I built from zero: a planning tool that hit 1,000+ users in four months, a tutoring program where every AP student scored a 4 or 5, an open-world game that runs in the browser, and the code behind my astrophysics paper.</p>
       </div>
 
       <article class="panel panel--high" data-i="1">
@@ -422,7 +441,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>Every node is a task; every edge a dependency.</span><span>1,000+ users</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">01 / 02</span>
+          <span class="panel__idx mono">01 / 04</span>
           <h3 class="panel__title">Launch<em>OS</em></h3>
           <dl class="specs mono"><dt>Year</dt><dd>2025 — now</dd><dt>Type</dt><dd>AI project planner</dd><dt>Role</dt><dd>Founder, solo developer</dd><dt>Stack</dt><dd>React, Vite, Tailwind, shadcn/ui, Three.js, Framer Motion, LLM API, Base44</dd><dt>Ads</dt><dd>$0</dd></dl>
           <p class="panel__desc">Give it a raw idea and it hands back a roadmap: milestones, tasks, what to do next. I built the prompting pipeline that does the splitting, then shipped 50+ features on my own, picked from user feedback. Users said planning went from 85% of their project time to 20%. It reached 1,000+ users in four months through YouTube, Reddit, Devpost and LinkedIn, with nothing spent on ads.</p>
@@ -436,10 +455,37 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>JavaScript and Java, carried across.</span><span>30+ students, by referral</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">02 / 02</span>
+          <span class="panel__idx mono">02 / 04</span>
           <h3 class="panel__title">Byte<em>Bridge</em></h3>
           <dl class="specs mono"><dt>Year</dt><dd>2024 — now</dd><dt>Type</dt><dd>CS tutoring, curriculum</dd><dt>Role</dt><dd>Founder, instructor</dd><dt>Revenue</dt><dd>$2K+</dd></dl>
           <p class="panel__desc">A computer science tutoring program I founded and teach. I wrote the curriculum: project-based Java and JavaScript, from a first line of code up to AP level. It grew to 30+ students on referrals alone. Every student who took AP CSA or AP CSP scored a 4 or 5.</p>
+        </div>
+      </article>
+      <article class="panel panel--high" data-i="3">
+        <figure class="panel__fig" data-cursor="play">
+          <a class="panel__img" href="https://sheila-sil.github.io/Hysteria/" target="_blank" rel="noopener" aria-label="Play Hysteria"><span class="panel__corner mono">Fig. 03 — Everett, Oct. 31, 2004</span><canvas data-gen="hysteria"></canvas></a>
+          <figcaption class="mono mute"><span>Five playable characters, three endings each.</span><span>Plays in the browser</span></figcaption>
+        </figure>
+        <div class="panel__text">
+          <span class="panel__idx mono">03 / 04</span>
+          <h3 class="panel__title">Hys<em>teria</em></h3>
+          <dl class="specs mono"><dt>Year</dt><dd>2026</dd><dt>Type</dt><dd>Open-world 3D game, unofficial fan game</dd><dt>Role</dt><dd>Solo developer</dd><dt>Stack</dt><dd>JavaScript, Three.js, WebGL, rigged glTF characters</dd></dl>
+          <p class="panel__desc">An unofficial open-world fan game inspired by Netflix's <em>The Body</em>, set in a small town on Halloween 2004. You play one of five characters, each with four chapters and three endings. Between chapters you can walk the whole town, go inside buildings, talk to a cast who remember your choices, take side jobs, and look for twelve hidden secrets. It is a single HTML file built on Three.js.</p>
+          <a class="lnk mono" href="https://sheila-sil.github.io/Hysteria/" target="_blank" rel="noopener">Play Hysteria <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="panel panel--flip panel--low" data-i="4">
+        <figure class="panel__fig" data-cursor="visit">
+          <a class="panel__img" href="https://github.com/Sheila-Sil/lens-compression-fisher" target="_blank" rel="noopener" aria-label="Open lens-compression-fisher on GitHub"><span class="panel__corner mono">Fig. 04 — Einstein ring, raw → compressed</span><canvas data-gen="lens"></canvas></a>
+          <figcaption class="mono mute"><span>The right half is quantized in 8 × 8 blocks.</span><span>Rubin &amp; Euclid</span></figcaption>
+        </figure>
+        <div class="panel__text">
+          <span class="panel__idx mono">04 / 04</span>
+          <h3 class="panel__title">Lens<em>Comp</em></h3>
+          <dl class="specs mono"><dt>Year</dt><dd>2026</dd><dt>Type</dt><dd>Research code, astrophysics</dd><dt>Role</dt><dd>Author</dd><dt>Stack</dt><dd>Python, NumPy, JAX, OpenJPEG, pytest</dd></dl>
+          <p class="panel__desc">Code for my paper, <em>How Much Dark Matter Signal Does Image Compression Destroy?</em> It simulates strong gravitational lenses with a dark matter subhalo, compresses the images with three codec families (quantization with Rice coding, JPEG 2000 and a learned neural codec), then measures how much of the information about subhalo mass survives. One script reproduces the paper's tables and figures.</p>
+          <a class="lnk mono" href="https://github.com/Sheila-Sil/lens-compression-fisher" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
         </div>
       </article>
     </div>
@@ -453,7 +499,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   <div class="awards__grid">
     <article class="award" id="aw-space">
       <figure class="award__fig">
-        <div class="award__img"><span class="panel__corner mono">Fig. 03 — Planet, ordered dither</span><canvas data-gen="planet"></canvas></div>
+        <div class="award__img"><span class="panel__corner mono">Fig. 05 — Planet, ordered dither</span><canvas data-gen="planet"></canvas></div>
         <figcaption class="mono mute"><span>Rendered in a 4 × 4 Bayer matrix.</span><span>Dallas</span></figcaption>
       </figure>
       <span class="panel__idx mono">01 / 06</span>
@@ -463,7 +509,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     </article>
     <article class="award award--low" id="aw-anim">
       <figure class="award__fig">
-        <div class="award__img"><span class="panel__corner mono">Fig. 04 — Cleanup run, in ASCII</span><canvas data-gen="boat"></canvas></div>
+        <div class="award__img"><span class="panel__corner mono">Fig. 06 — Cleanup run, in ASCII</span><canvas data-gen="boat"></canvas></div>
         <figcaption class="mono mute"><span>Fun Fact: My project was on keeping waters clean.</span><span>22nd globally</span></figcaption>
       </figure>
       <span class="panel__idx mono">02 / 06</span>
@@ -531,14 +577,24 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   <div class="record">
     <aside class="record__side">
       <h2>The<br><em>record.</em></h2>
-      <p>Work, study and certifications, newest first.</p>
+      <p>Code, work, study and certifications, newest first.</p>
     </aside>
     <div>
+      <div class="block gh" id="gh">
+        <div class="block__h mono"><span>GitHub — last 12 months</span><a href="https://github.com/Sheila-Sil" target="_blank" rel="noopener">@Sheila-Sil ↗</a></div>
+        <div class="gh__top"><span class="gh__total" id="ghTotal">—<small>contributions</small></span><span class="mono mute" id="ghBest"></span></div>
+        <div class="gh__scroll"><div class="gh__grid" id="ghGrid" role="img" aria-label="GitHub contribution chart for the last twelve months"></div></div>
+        <div class="gh__foot mono mute"><span id="ghRange">Loading activity…</span><span class="gh__key">Less <i style="background:var(--line)"></i><i style="background:color-mix(in srgb,var(--accent) 32%,var(--line))"></i><i style="background:color-mix(in srgb,var(--accent) 55%,var(--line))"></i><i style="background:color-mix(in srgb,var(--accent) 78%,var(--line))"></i><i style="background:var(--accent)"></i> More</span></div>
+      </div>
       <div class="block">
         <div class="block__h mono"><span>Work</span><span>03</span></div>
         <div class="row"><span class="yr">2026 —</span><h3>Code Coach<small>theCoderSchool</small></h3><p>Coach <strong>~20 kids</strong>, ages 7 to 10, one-on-one every week, from their first program to a finished game. Debugging gets taught as a skill, through hands-on challenges.</p></div>
         <div class="row"><span class="yr">2025 —</span><h3>Founder, solo developer<small>LaunchOS</small></h3><p>Built and launched an AI project planner. <strong>1,000+ users in 4 months</strong> on $0 of paid marketing. Planning time cut from <strong>85% to 20%</strong> of a project.</p></div>
         <div class="row"><span class="yr">2024 —</span><h3>Founder, instructor<small>ByteBridge</small></h3><p>Wrote Java and JavaScript curricula from beginner to AP. <strong>30+ students</strong> by referral, <strong>$2K+</strong> in revenue. <strong>100%</strong> of AP takers scored a 4 or 5.</p></div>
+      </div>
+      <div class="block">
+        <div class="block__h mono"><span>Research</span><span>01</span></div>
+        <div class="row"><span class="yr">2026</span><h3>Image compression and dark matter<small>Paper + open-source code</small></h3><p><em>How Much Dark Matter Signal Does Image Compression Destroy?</em> A rate–distortion study of strong-lensing substructure under lossy compression for Rubin and Euclid. Reproducible pipeline on <a href="https://github.com/Sheila-Sil/lens-compression-fisher" target="_blank" rel="noopener">GitHub ↗</a></p></div>
       </div>
       <div class="block">
         <div class="block__h mono"><span>Study</span><span>01</span></div>
@@ -568,10 +624,10 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <figcaption class="mono mute"><span>Self-portrait as four strings, E A D G.</span><span>Tap to pluck</span></figcaption>
     </figure>
     <div class="meta meta--a mono"><span class="mute">Languages — code</span><ul><li>Java</li><li>JavaScript / TypeScript</li><li>Python</li><li>C#</li></ul></div>
-    <div class="meta meta--b mono"><span class="mute">Tools</span><ul><li>React / Next.js, React Native</li><li>Node.js, Tailwind, Three.js</li><li>LLM APIs, prompt design, MCP</li><li>Unity, Blender, OpenSCAD</li><li>Git / GitHub</li></ul></div>
+    <div class="meta meta--b mono"><span class="mute">Tools</span><ul><li>React / Next.js, React Native</li><li>Node.js, Tailwind, Three.js</li><li>LLM APIs, prompt design, MCP</li><li>Unity, Blender, OpenSCAD</li><li>Python, NumPy, JAX</li><li>Git / GitHub</li></ul></div>
     <div class="meta meta--c mono"><span class="mute">Languages — spoken</span><ul><li>English, native</li><li>Bengali, native</li><li>Spanish, professional</li></ul></div>
     <div class="meta meta--d mono"><span class="mute">Off the clock</span><ul><li>Electric bass</li><li>Producing R&amp;B</li><li>Table tennis</li><li>Skateboarding</li></ul></div>
-    <div class="meta meta--e mono"><span class="mute">Currently</span><ul><li>Building LaunchOS</li><li>Code Coach, theCoderSchool</li><li>Class of 2029</li></ul></div>
+    <div class="meta meta--e mono"><span class="mute">Currently</span><ul><li>Building LaunchOS</li><li>Building Hysteria</li><li>Code Coach, theCoderSchool</li><li>Class of 2029</li></ul></div>
   </div>
 </section>
 
@@ -966,7 +1022,122 @@ function genStrings() {
   return draw;
 }
 
-const GENS = { launch: genLaunch, bridge: genBridge, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
+function genHysteria() {
+  // a road through the woods at night: water tower, pines, a flickering streetlight, camcorder overlay
+  const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const trees = []; for (let i = 0; i < 46; i++) trees.push([rnd(i), .35 + rnd(i + 99) * .65, rnd(i + 7)]);
+  trees.sort((a, b) => a[1] - b[1]);
+  const leaves = []; for (let i = 0; i < 40; i++) leaves.push([rnd(i + 300), rnd(i + 400), rnd(i + 500)]);
+  return (x, w, h, t, p) => {
+    const u = Math.min(w, h) / 600, hz = h * .58;
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    // moon + haze
+    const mx = w * .76, my = h * .2, g = x.createRadialGradient(mx, my, 0, mx, my, h * .5);
+    g.addColorStop(0, alpha(p.fg, .16)); g.addColorStop(1, alpha(p.fg, 0)); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = alpha(p.fg, .85); x.beginPath(); x.arc(mx, my, 26 * u, 0, 7); x.fill();
+    x.fillStyle = p.bg; x.beginPath(); x.arc(mx + 10 * u, my - 6 * u, 24 * u, 0, 7); x.fill();
+    // water tower
+    const tx = w * .2, ty = hz - h * .34; x.strokeStyle = alpha(p.fg, .55); x.lineWidth = 1.2 * u;
+    x.beginPath(); x.moveTo(tx - 22 * u, hz); x.lineTo(tx - 12 * u, ty + 30 * u); x.moveTo(tx + 22 * u, hz); x.lineTo(tx + 12 * u, ty + 30 * u);
+    x.moveTo(tx - 18 * u, hz - 40 * u); x.lineTo(tx + 16 * u, ty + 60 * u); x.moveTo(tx + 18 * u, hz - 40 * u); x.lineTo(tx - 16 * u, ty + 60 * u); x.stroke();
+    x.fillStyle = alpha(p.fg, .55); x.fillRect(tx - 26 * u, ty, 52 * u, 30 * u);
+    x.beginPath(); x.moveTo(tx - 28 * u, ty); x.lineTo(tx, ty - 16 * u); x.lineTo(tx + 28 * u, ty); x.fill();
+    x.fillStyle = p.bg; x.font = `600 ${9 * u}px ${MONO}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('EVERETT', tx, ty + 15 * u);
+    // ground + road
+    x.fillStyle = alpha(p.fg, .05); x.fillRect(0, hz, w, h - hz);
+    x.strokeStyle = alpha(p.fg, .35); x.lineWidth = u;
+    x.beginPath(); x.moveTo(w * .47, hz); x.lineTo(w * .1, h); x.moveTo(w * .53, hz); x.lineTo(w * .9, h); x.stroke();
+    x.setLineDash([10 * u, 14 * u]); x.lineDashOffset = -t * 30 * u;
+    x.beginPath(); x.moveTo(w * .5, hz); x.lineTo(w * .5, h); x.stroke(); x.setLineDash([]);
+    // pines, back to front
+    for (const [fx, d, k] of trees) {
+      if (fx > .36 && fx < .64 && d > .55) continue;
+      const bx = fx * w, by = hz + (d - .35) * (h - hz) * .5, th = (60 + k * 70) * u * d * 1.6, tw = th * .32;
+      x.fillStyle = alpha(p.fg, .08 + d * .22);
+      x.beginPath(); x.moveTo(bx, by - th);
+      for (let s = 1; s <= 4; s++) { const yy = by - th + th * s / 4; x.lineTo(bx + tw * s / 4, yy); x.lineTo(bx + tw * s / 8, yy); }
+      x.lineTo(bx - tw * .5 / 4, by); x.lineTo(bx - tw / 8, by - th / 4 + th / 4);
+      for (let s = 4; s >= 1; s--) { const yy = by - th + th * s / 4; x.lineTo(bx - tw * s / 8, yy); x.lineTo(bx - tw * s / 4, yy); }
+      x.closePath(); x.fill();
+    }
+    // streetlight with flicker
+    const lx = w * .64, ly = hz - h * .2, on = (Math.sin(t * 13) + Math.sin(t * 7.3) > -1.4) ? 1 : .15;
+    x.strokeStyle = alpha(p.fg, .6); x.lineWidth = 2 * u; x.beginPath(); x.moveTo(lx, hz + 30 * u); x.lineTo(lx, ly); x.lineTo(lx - 18 * u, ly); x.stroke();
+    const cg = x.createRadialGradient(lx - 18 * u, ly, 0, lx - 18 * u, ly + 60 * u, 120 * u);
+    cg.addColorStop(0, alpha(p.acc, .45 * on)); cg.addColorStop(1, alpha(p.acc, 0));
+    x.fillStyle = cg; x.beginPath(); x.moveTo(lx - 22 * u, ly); x.lineTo(lx - 90 * u, hz + 40 * u); x.lineTo(lx + 50 * u, hz + 40 * u); x.closePath(); x.fill();
+    x.fillStyle = alpha(p.acc, on); x.beginPath(); x.arc(lx - 18 * u, ly + 3 * u, 3 * u, 0, 7); x.fill();
+    // figure on the road, standing where she cannot be
+    const fy = hz + (h - hz) * .32, fa = .35 + .3 * Math.max(0, Math.sin(t * .6));
+    x.fillStyle = alpha(p.fg, fa); x.beginPath(); x.arc(w * .5, fy - 34 * u, 5 * u, 0, 7); x.fill();
+    x.beginPath(); x.moveTo(w * .5 - 4 * u, fy - 28 * u); x.lineTo(w * .5 + 4 * u, fy - 28 * u); x.lineTo(w * .5 + 8 * u, fy); x.lineTo(w * .5 - 8 * u, fy); x.closePath(); x.fill();
+    // falling leaves
+    x.fillStyle = alpha(p.acc, .7);
+    for (const [a, b, c] of leaves) { const lx2 = ((a + t * .02 * (c + .5)) % 1) * w + Math.sin(t + c * 9) * 14 * u, ly2 = ((b + t * .05 * (c + .5)) % 1) * h; x.save(); x.translate(lx2, ly2); x.rotate(t * (c - .5) * 3); x.fillRect(-2 * u, -1 * u, 4 * u, 2 * u); x.restore(); }
+    // VHS scanlines + camcorder overlay
+    x.fillStyle = alpha(p.bg, .22); for (let yy = 0; yy < h; yy += 3 * u) x.fillRect(0, yy, w, u);
+    const band = ((t * .15) % 1.3 - .15) * h; x.fillStyle = alpha(p.fg, .04); x.fillRect(0, band, w, 18 * u);
+    const m = w * .07 + 24 * u; x.font = `500 ${12 * u}px ${MONO}`; x.textAlign = 'left'; x.textBaseline = 'top';
+    if (Math.floor(t * 1.6) % 2) { x.fillStyle = '#d4483b'; x.beginPath(); x.arc(w - m - 50 * u, 54 * u, 5 * u, 0, 7); x.fill(); }
+    x.fillStyle = alpha(p.fg, .85); x.fillText('REC', w - m - 40 * u, 48 * u);
+    const sec = Math.floor(t) % 60, min = 47 + Math.floor(t / 60) % 12;
+    x.textAlign = 'right'; x.textBaseline = 'bottom';
+    x.fillText('OCT 31 2004', w - m, h - 40 * u); x.fillText(`11:${String(min).padStart(2, '0')}:${String(sec).padStart(2, '0')} PM`, w - m, h - 22 * u);
+    x.textAlign = 'left'; x.fillText('▶ SP', m, h - 22 * u);
+  };
+}
+
+function genLens() {
+  // ray-traced SIE-ish lens with a subhalo; left half raw pixels, right half 8×8-block quantized
+  const N = 96, img = new Float32Array(N * N), q = new Float32Array(N * N);
+  let lastT = -1;
+  function render(t) {
+    const tE = .34, sx0 = Math.cos(t * .23) * .09, sy0 = Math.sin(t * .31) * .07, shx = .2 + Math.cos(t * .4) * .015, shy = -.06, mb = .012;
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const x = (i + .5) / N * 2 - 1, y = (j + .5) / N * 2 - 1, r = Math.hypot(x * .92, y * 1.08) + 1e-4;
+      let bx = x - tE * x * .92 / r, by = y - tE * y * 1.08 / r;
+      const dx = x - shx, dy = y - shy, rs = Math.hypot(dx, dy) + 1e-4; bx -= mb * dx / rs; by -= mb * dy / rs;
+      const sxp = bx - sx0, syp = by - sy0, src = Math.exp(-Math.hypot(sxp, syp * 1.2) / .045) + .5 * Math.exp(-Math.hypot(sxp - .05, syp + .02) / .02);
+      const lensL = .55 * Math.exp(-Math.hypot(x, y) / .06);
+      img[j * N + i] = Math.min(1, src * 1.3 + lensL);
+    }
+    for (let bj = 0; bj < N; bj += 8) for (let bi = 0; bi < N; bi += 8) {
+      let m = 0; for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) m += img[(bj + j) * N + bi + i]; m /= 64;
+      for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { const k = (bj + j) * N + bi + i, v = img[k]; q[k] = Math.round((m + (v - m) * .35) * 5) / 5; }
+    }
+  }
+  return (x, w, h, t, p) => {
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    const tq = Math.round(t * 12) / 12; if (tq !== lastT) { render(tq); lastT = tq; }
+    const u = Math.min(w, h) / 600, S = Math.min(w * .9, h * .78), cell = S / N, ox = (w - S) / 2, oy = (h - S) / 2 - 6 * u;
+    const split = N / 2 + Math.round(Math.sin(t * .5) * N * .18);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const raw = i < split, v = raw ? img[j * N + i] : q[j * N + i];
+      if (v < .03) continue;
+      x.fillStyle = alpha(raw ? p.fg : p.acc, Math.min(1, v * 1.1));
+      x.fillRect(ox + i * cell, oy + j * cell, cell + .5, cell + .5);
+    }
+    // block grid on compressed side
+    x.strokeStyle = alpha(p.acc, .18); x.lineWidth = .6 * u; x.beginPath();
+    for (let i = Math.ceil(split / 8) * 8; i <= N; i += 8) { x.moveTo(ox + i * cell, oy); x.lineTo(ox + i * cell, oy + S); }
+    for (let j = 0; j <= N; j += 8) { x.moveTo(ox + Math.ceil(split / 8) * 8 * cell, oy + j * cell); x.lineTo(ox + S, oy + j * cell); }
+    x.stroke();
+    // split line + labels
+    const lx = ox + split * cell; x.strokeStyle = p.fg; x.lineWidth = u; x.beginPath(); x.moveTo(lx, oy - 10 * u); x.lineTo(lx, oy + S + 10 * u); x.stroke();
+    x.font = `${10 * u}px ${MONO}`; x.textBaseline = 'top';
+    x.fillStyle = p.fg; x.textAlign = 'right'; x.fillText('RAW', lx - 8 * u, oy + S + 14 * u);
+    x.fillStyle = p.acc; x.textAlign = 'left'; x.fillText('COMPRESSED', lx + 8 * u, oy + S + 14 * u);
+    // subhalo marker
+    const hx = ox + (( .2 + Math.cos(t * .4) * .015 + 1) / 2) * S, hy = oy + ((-.06 + 1) / 2) * S;
+    x.strokeStyle = p.acc; x.setLineDash([3 * u, 3 * u]); x.beginPath(); x.arc(hx, hy, 14 * u, 0, 7); x.stroke(); x.setLineDash([]);
+    x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillStyle = p.acc; x.fillText('SUBHALO?', hx + 20 * u, hy - 14 * u);
+    x.fillStyle = alpha(p.fg, .7); x.textAlign = 'left'; x.textBaseline = 'top';
+    const rf = (.62 + .2 * Math.cos(t * .5)).toFixed(2);
+    x.fillText(`R_F = ${rf}`, ox, oy + S + 14 * u);
+  };
+}
+
+const GENS = { launch: genLaunch, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
 
 /* ---------- plate runner ---------- */
 const plates = [];
@@ -993,6 +1164,8 @@ const CH = [
   { t: 'Boot' },
   { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'launch', i: 1 },
   { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'bridge', i: 2 },
+  { t: 'Hysteria', y: '2026', c: 'GAME', g: 'hysteria', i: 3 },
+  { t: 'LensComp', y: '2026', c: 'RESEARCH', g: 'lens', i: 4 },
   { t: 'Space Apps', y: '2025', c: 'AWARD', g: 'planet', el: 'aw-space' },
   { t: 'Ocean', y: '2021', c: 'AWARD', g: 'boat', el: 'aw-anim' }
 ];
@@ -1057,6 +1230,42 @@ SS.fail = () => {
 };
 setTimeout(() => { if (!SS.ready) SS.fail(); }, 20000);
 addEventListener('load', () => setTimeout(() => { if (!SS.modOk) SS.fail(); }, 3500));
+
+/* ============================================================
+   GITHUB CONTRIBUTIONS
+   ============================================================ */
+(() => {
+  const grid = document.getElementById('ghGrid'), total = document.getElementById('ghTotal'), best = document.getElementById('ghBest'), range = document.getElementById('ghRange');
+  if (!grid) return;
+  const fmt = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const fail = () => {
+    total.innerHTML = '—<small>contributions</small>';
+    range.innerHTML = 'Couldn\'t load the chart. <a href="https://github.com/Sheila-Sil" target="_blank" rel="noopener">See it on GitHub ↗</a>';
+  };
+  fetch('https://github-contributions-api.jogruber.de/v4/Sheila-Sil?y=last')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => {
+      const days = (d.contributions || []).slice().sort((a, b) => a.date < b.date ? -1 : 1);
+      if (!days.length) return fail();
+      const frag = document.createDocumentFragment();
+      const lead = new Date(days[0].date + 'T00:00:00').getDay();
+      for (let i = 0; i < lead; i++) { const c = document.createElement('i'); c.className = 'pad'; frag.appendChild(c); }
+      let sum = 0, top = days[0];
+      days.forEach(day => {
+        const c = document.createElement('i'); c.dataset.l = day.level;
+        c.title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${fmt(day.date)}`;
+        sum += day.count; if (day.count > top.count) top = day;
+        frag.appendChild(c);
+      });
+      grid.appendChild(frag);
+      const n = (d.total && d.total.lastYear) || sum;
+      total.innerHTML = n.toLocaleString('en-US') + '<small>contributions</small>';
+      if (top.count) best.textContent = `Busiest day: ${top.count} on ${fmt(top.date)}`;
+      range.textContent = `${fmt(days[0].date)} — ${fmt(days[days.length - 1].date)}`;
+      const sc = grid.parentElement; sc.scrollLeft = sc.scrollWidth;
+    })
+    .catch(fail);
+})();
 
 /* ============================================================
    HORIZONTAL WORK
