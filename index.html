@@ -463,7 +463,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       </article>
       <article class="panel panel--high" data-i="3">
         <figure class="panel__fig" data-cursor="play">
-          <a class="panel__img" href="https://sheila-sil.github.io/Hysteria/" target="_blank" rel="noopener" aria-label="Play Hysteria"><span class="panel__corner mono">Fig. 03 — Everett, Oct. 31, 2004</span><canvas data-gen="hysteria"></canvas></a>
+          <a class="panel__img" href="https://sheila-sil.github.io/Hysteria/" target="_blank" rel="noopener" aria-label="Play Hysteria"><span class="panel__corner mono">Fig. 03 — Everett, Oct. 31, 2004, in ASCII</span><canvas data-gen="hysteria"></canvas></a>
           <figcaption class="mono mute"><span>Five playable characters, three endings each.</span><span>Plays in the browser</span></figcaption>
         </figure>
         <div class="panel__text">
@@ -1023,61 +1023,74 @@ function genStrings() {
 }
 
 function genHysteria() {
-  // a road through the woods at night: water tower, pines, a flickering streetlight, camcorder overlay
-  const rnd = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-  const trees = []; for (let i = 0; i < 46; i++) trees.push([rnd(i), .35 + rnd(i + 99) * .65, rnd(i + 7)]);
+  // the road out of Everett at night, in ASCII: water tower, pines, a flickering streetlight, someone on the road
+  const hash = (a, b) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const TOWER = ['   ____   ', '  /    \\  ', ' |EVERETT| ', ' |_______| ', '  |\\   /|  ', '  | \\ / |  ', '  |  X  |  ', '  | / \\ |  ', '  |/   \\|  ', '  |\\   /|  ', '  | \\ / |  ', '  |  X  |  ', '  | / \\ |  ', '  |/   \\|  '];
+  const trees = []; for (let i = 0; i < 34; i++) trees.push([hash(i, 1), hash(i, 2), hash(i, 3)]);
   trees.sort((a, b) => a[1] - b[1]);
-  const leaves = []; for (let i = 0; i < 40; i++) leaves.push([rnd(i + 300), rnd(i + 400), rnd(i + 500)]);
+  const leaves = []; for (let i = 0; i < 26; i++) leaves.push([hash(i, 4), hash(i, 5), hash(i, 6)]);
+  let G = null, L = null, cols = 0, rows = 0;
   return (x, w, h, t, p) => {
-    const u = Math.min(w, h) / 600, hz = h * .58;
-    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
-    // moon + haze
-    const mx = w * .76, my = h * .2, g = x.createRadialGradient(mx, my, 0, mx, my, h * .5);
-    g.addColorStop(0, alpha(p.fg, .16)); g.addColorStop(1, alpha(p.fg, 0)); x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.fillStyle = alpha(p.fg, .85); x.beginPath(); x.arc(mx, my, 26 * u, 0, 7); x.fill();
-    x.fillStyle = p.bg; x.beginPath(); x.arc(mx + 10 * u, my - 6 * u, 24 * u, 0, 7); x.fill();
+    const u = Math.min(w, h) / 600, fs = 12 * u, cw = fs * .6;
+    const nc = Math.ceil(w / cw), nr = Math.ceil(h / fs);
+    if (nc !== cols || nr !== rows) { cols = nc; rows = nr; G = new Array(cols * rows); L = new Uint8Array(cols * rows); }
+    G.fill(' '); L.fill(0);
+    // layers: 1 dim, 2 mid, 3 bright, 4 accent, 5 accent dim
+    const put = (l, c, r, ch) => { c = Math.round(c); r = Math.round(r); if (c < 0 || r < 0 || c >= cols || r >= rows || ch === ' ') return; G[r * cols + c] = ch; L[r * cols + c] = l; };
+    const hz = Math.round(rows * .58), mc = cols * .5;
+    // stars
+    for (let r = 0; r < hz - 2; r++) for (let c = 0; c < cols; c++) {
+      const v = hash(c, r); if (v > .975) put(v > .993 && Math.sin(t * 3 + c) > .3 ? 3 : 1, c, r, v > .99 ? '*' : '.');
+    }
+    // moon, a crescent
+    const mx = cols * .6, my = rows * .16, mr = 5;
+    const lit = (c, r) => Math.hypot((c - mx) * .6, r - my) < mr && Math.hypot((c - mx - 4.5) * .6, r - my + 1) > mr * .9;
+    for (let r = Math.floor(my - mr - 1); r <= my + mr + 1; r++) for (let c = Math.floor(mx - mr * 2 - 2); c <= mx + mr * 2 + 2; c++)
+      if (lit(c, r)) put(3, c, r, !lit(c - 1, r) ? '(' : !lit(c + 1, r) ? ')' : '@');
     // water tower
-    const tx = w * .2, ty = hz - h * .34; x.strokeStyle = alpha(p.fg, .55); x.lineWidth = 1.2 * u;
-    x.beginPath(); x.moveTo(tx - 22 * u, hz); x.lineTo(tx - 12 * u, ty + 30 * u); x.moveTo(tx + 22 * u, hz); x.lineTo(tx + 12 * u, ty + 30 * u);
-    x.moveTo(tx - 18 * u, hz - 40 * u); x.lineTo(tx + 16 * u, ty + 60 * u); x.moveTo(tx + 18 * u, hz - 40 * u); x.lineTo(tx - 16 * u, ty + 60 * u); x.stroke();
-    x.fillStyle = alpha(p.fg, .55); x.fillRect(tx - 26 * u, ty, 52 * u, 30 * u);
-    x.beginPath(); x.moveTo(tx - 28 * u, ty); x.lineTo(tx, ty - 16 * u); x.lineTo(tx + 28 * u, ty); x.fill();
-    x.fillStyle = p.bg; x.font = `600 ${9 * u}px ${MONO}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('EVERETT', tx, ty + 15 * u);
-    // ground + road
-    x.fillStyle = alpha(p.fg, .05); x.fillRect(0, hz, w, h - hz);
-    x.strokeStyle = alpha(p.fg, .35); x.lineWidth = u;
-    x.beginPath(); x.moveTo(w * .47, hz); x.lineTo(w * .1, h); x.moveTo(w * .53, hz); x.lineTo(w * .9, h); x.stroke();
-    x.setLineDash([10 * u, 14 * u]); x.lineDashOffset = -t * 30 * u;
-    x.beginPath(); x.moveTo(w * .5, hz); x.lineTo(w * .5, h); x.stroke(); x.setLineDash([]);
+    const tc = Math.round(cols * .2 - TOWER[0].length / 2), tr = hz - TOWER.length;
+    TOWER.forEach((ln, i) => { for (let j = 0; j < ln.length; j++) put(i === 2 && j > 1 && j < 9 ? 3 : 2, tc + j, tr + i, ln[j]); });
+    // ground
+    for (let r = hz; r < rows; r++) for (let c = 0; c < cols; c++) { const v = hash(c + 50, r); if (v > .86) put(1, c, r, v > .95 ? '"' : v > .9 ? ',' : '.'); }
+    for (let c = 0; c < cols; c++) put(1, c, hz, '_');
+    // road edges and centre line
+    for (let r = hz + 1; r < rows; r++) {
+      const f = (r - hz) / (rows - hz), lc = mc - cols * .03 - f * cols * .4, rc = mc + cols * .03 + f * cols * .4;
+      for (let c = Math.ceil(lc) + 1; c < rc; c++) put(0, c, r, ' '), G[r * cols + c] = ' ';
+      put(2, lc, r, '/'); put(2, rc, r, '\\');
+      if ((r + Math.floor(t * 5)) % 3 === 0) put(1, mc, r, '|');
+    }
     // pines, back to front
     for (const [fx, d, k] of trees) {
-      if (fx > .36 && fx < .64 && d > .55) continue;
-      const bx = fx * w, by = hz + (d - .35) * (h - hz) * .5, th = (60 + k * 70) * u * d * 1.6, tw = th * .32;
-      x.fillStyle = alpha(p.fg, .08 + d * .22);
-      x.beginPath(); x.moveTo(bx, by - th);
-      for (let s = 1; s <= 4; s++) { const yy = by - th + th * s / 4; x.lineTo(bx + tw * s / 4, yy); x.lineTo(bx + tw * s / 8, yy); }
-      x.lineTo(bx - tw * .5 / 4, by); x.lineTo(bx - tw / 8, by - th / 4 + th / 4);
-      for (let s = 4; s >= 1; s--) { const yy = by - th + th * s / 4; x.lineTo(bx - tw * s / 8, yy); x.lineTo(bx - tw * s / 4, yy); }
-      x.closePath(); x.fill();
+      const c0 = fx * cols; if (Math.abs(c0 - mc) < cols * .1 && d > .5) continue;
+      const base = hz + Math.round(d * (rows - hz) * .35), H = Math.round((5 + k * 6) * (.6 + d * .9)), lay = d > .55 ? 2 : 1;
+      for (let i = 0; i < H; i++) {
+        const half = Math.floor(i * .55) + (i % 3 === 2 ? 0 : 1) - 1, r = base - H + i;
+        if (half < 0) { put(lay, c0, r, '^'); continue; }
+        for (let c = -half; c <= half; c++) put(lay, c0 + c, r, c === -half ? '/' : c === half ? '\\' : (hash(c + i, k * 9) > .6 ? '^' : ' '));
+      }
+      put(lay, c0, base, '|'); put(lay, c0, base + 1, '|');
     }
-    // streetlight with flicker
-    const lx = w * .64, ly = hz - h * .2, on = (Math.sin(t * 13) + Math.sin(t * 7.3) > -1.4) ? 1 : .15;
-    x.strokeStyle = alpha(p.fg, .6); x.lineWidth = 2 * u; x.beginPath(); x.moveTo(lx, hz + 30 * u); x.lineTo(lx, ly); x.lineTo(lx - 18 * u, ly); x.stroke();
-    const cg = x.createRadialGradient(lx - 18 * u, ly, 0, lx - 18 * u, ly + 60 * u, 120 * u);
-    cg.addColorStop(0, alpha(p.acc, .45 * on)); cg.addColorStop(1, alpha(p.acc, 0));
-    x.fillStyle = cg; x.beginPath(); x.moveTo(lx - 22 * u, ly); x.lineTo(lx - 90 * u, hz + 40 * u); x.lineTo(lx + 50 * u, hz + 40 * u); x.closePath(); x.fill();
-    x.fillStyle = alpha(p.acc, on); x.beginPath(); x.arc(lx - 18 * u, ly + 3 * u, 3 * u, 0, 7); x.fill();
-    // figure on the road, standing where she cannot be
-    const fy = hz + (h - hz) * .32, fa = .35 + .3 * Math.max(0, Math.sin(t * .6));
-    x.fillStyle = alpha(p.fg, fa); x.beginPath(); x.arc(w * .5, fy - 34 * u, 5 * u, 0, 7); x.fill();
-    x.beginPath(); x.moveTo(w * .5 - 4 * u, fy - 28 * u); x.lineTo(w * .5 + 4 * u, fy - 28 * u); x.lineTo(w * .5 + 8 * u, fy); x.lineTo(w * .5 - 8 * u, fy); x.closePath(); x.fill();
+    // streetlight with flicker and a cone of light
+    const lc = Math.round(cols * .66), lr = hz - Math.round(rows * .2), on = Math.sin(t * 13) + Math.sin(t * 7.3) > -1.4;
+    for (let r = lr; r <= hz + 2; r++) put(2, lc, r, '|');
+    for (let c = lc - 4; c < lc; c++) put(2, c, lr, '_');
+    put(on ? 4 : 1, lc - 5, lr + 1, on ? 'O' : 'o');
+    if (on) for (let r = lr + 2; r <= hz + 3; r++) { const sp = (r - lr) * .9; for (let c = Math.round(lc - 5 - sp); c <= lc - 5 + sp; c++) if (G[r * cols + c] === ' ' && hash(c, r + Math.floor(t * 6)) > .55) put(5, c, r, hash(c, r) > .5 ? ':' : '.'); }
+    // someone standing on the road
+    const fr = hz + Math.round((rows - hz) * .3), fl = Math.sin(t * .6) > -.2 ? 3 : 1;
+    put(fl, mc, fr - 3, 'o'); put(fl, mc - 1, fr - 2, '/'); put(fl, mc, fr - 2, '|'); put(fl, mc + 1, fr - 2, '\\'); put(fl, mc, fr - 1, 'A'); put(fl, mc - 1, fr, '/'); put(fl, mc + 1, fr, '\\');
     // falling leaves
-    x.fillStyle = alpha(p.acc, .7);
-    for (const [a, b, c] of leaves) { const lx2 = ((a + t * .02 * (c + .5)) % 1) * w + Math.sin(t + c * 9) * 14 * u, ly2 = ((b + t * .05 * (c + .5)) % 1) * h; x.save(); x.translate(lx2, ly2); x.rotate(t * (c - .5) * 3); x.fillRect(-2 * u, -1 * u, 4 * u, 2 * u); x.restore(); }
+    for (const [a, b, c] of leaves) put(4, ((a + t * .015 * (c + .5)) % 1) * cols + Math.sin(t + c * 9) * 2, ((b + t * .04 * (c + .5)) % 1) * rows, '*~,'[Math.floor(c * 3)]);
+    // paint
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    x.font = `500 ${fs}px ${MONO}`; x.textAlign = 'left'; x.textBaseline = 'top';
+    const styles = [null, alpha(p.fg, .32), alpha(p.fg, .62), alpha(p.fg, .95), p.acc, alpha(p.acc, .45)];
+    for (let l = 1; l < 6; l++) { x.fillStyle = styles[l]; for (let i = 0; i < G.length; i++) if (L[i] === l) x.fillText(G[i], (i % cols) * cw, Math.floor(i / cols) * fs); }
     // VHS scanlines + camcorder overlay
     x.fillStyle = alpha(p.bg, .22); for (let yy = 0; yy < h; yy += 3 * u) x.fillRect(0, yy, w, u);
     const band = ((t * .15) % 1.3 - .15) * h; x.fillStyle = alpha(p.fg, .04); x.fillRect(0, band, w, 18 * u);
-    const m = w * .07 + 24 * u; x.font = `500 ${12 * u}px ${MONO}`; x.textAlign = 'left'; x.textBaseline = 'top';
+    const m = w * .07 + 24 * u; x.font = `500 ${12 * u}px ${MONO}`;
     if (Math.floor(t * 1.6) % 2) { x.fillStyle = '#d4483b'; x.beginPath(); x.arc(w - m - 50 * u, 54 * u, 5 * u, 0, 7); x.fill(); }
     x.fillStyle = alpha(p.fg, .85); x.fillText('REC', w - m - 40 * u, 48 * u);
     const sec = Math.floor(t) % 60, min = 47 + Math.floor(t / 60) % 12;
