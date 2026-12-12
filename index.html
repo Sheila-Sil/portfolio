@@ -153,11 +153,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   box-shadow:0 0 0 1px var(--line);isolation:isolate;text-decoration:none;color:inherit}
 .media canvas,.media__v{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .media__corner{position:absolute;top:14px;left:16px;z-index:2;font-size:11px;mix-blend-mode:difference;color:#fff}
-.media__chip{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 11px;border-radius:999px;
+.media__chip{position:absolute;top:14px;right:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
   background:rgba(12,9,7,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:11px;letter-spacing:.02em}
-.media__chip i{width:7px;height:7px;border-radius:50%;background:#ff5468;animation:rec 2.4s ease-in-out infinite}
-@keyframes rec{50%{opacity:.35}}
-@media (prefers-reduced-motion:reduce){.media__chip i{animation:none}}
 .media__fallback{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;
   background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),var(--plate)}
 .media__fallback b{font-family:var(--f-display);font-variation-settings:"wdth" 62;font-weight:250;font-size:clamp(40px,4.4vw,72px);letter-spacing:-.04em;line-height:.9}
@@ -442,7 +439,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
         <figure class="panel__fig">
           <a class="media" href="https://launch-os.base44.app" target="_blank" rel="noopener" aria-label="Open LaunchOS" data-cursor="visit">
             <video class="media__v" src="media/launchos-demo.mp4" poster="media/launchos-poster.jpg" muted loop playsinline preload="metadata" aria-label="LaunchOS demo: the landing page, the idea quiz, AI-generated venture ideas, the dashboard, a launch plan, the social tab, the AI coach and the stage picker"></video>
-            <span class="media__chip mono"><i></i>App demo</span>
+            <span class="media__chip mono">App demo</span>
             <span class="media__fallback"><b>LaunchOS</b><span class="mono">Open the live app ↗</span></span>
           </a>
           <figcaption class="mono mute"><span>A raw idea in, a roadmap out.</span><span>1,000+ users</span></figcaption>
@@ -473,7 +470,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
         <figure class="panel__fig">
           <a class="media" href="https://sheila-sil.github.io/Hysteria/" target="_blank" rel="noopener" aria-label="Play Hysteria" data-cursor="play">
             <video class="media__v" src="media/hysteria-gameplay.mp4" poster="media/hysteria-poster.jpg" muted loop playsinline preload="metadata" aria-label="Gameplay clips from Hysteria: the title screen, character select, walking the campus and town, driving at night, and filming with the camcorder"></video>
-            <span class="media__chip mono"><i></i>Gameplay</span>
+            <span class="media__chip mono">Gameplay</span>
           </a>
           <figcaption class="mono mute"><span>Recorded from the browser build.</span><span>Five characters, three endings each</span></figcaption>
         </figure>
@@ -1197,13 +1194,13 @@ const stringsPlate = Plate(document.getElementById('strings'), stringsDraw);
 const CH = [
   { t: 'Boot' },
   { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'launch', i: 1 },
-  { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'bridge', i: 2 },
+  { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'launch', d: { tags: 'JAVA,JAVASCRIPT,LOOPS,AP CSA 5,FIRST LINE,AP CSP', hot: 'AP CSA 5' }, i: 2 },
   { t: 'Hysteria', y: '2026', c: 'GAME', g: 'hysteria', i: 3 },
   { t: 'LensComp', y: '2026', c: 'RESEARCH', g: 'lens', i: 4 },
   { t: 'Space Apps', y: '2025', c: 'AWARD', g: 'planet', el: 'aw-space' },
   { t: 'Ocean', y: '2021', c: 'AWARD', g: 'boat', el: 'aw-anim' }
 ];
-CH.forEach(c => { if (c.g) c.draw = GENS[c.g](); });
+CH.forEach(c => { if (c.g) c.draw = GENS[c.g](c.d); });
 const SCR = document.createElement('canvas'); SCR.width = 960; SCR.height = 544;
 const sx = SCR.getContext('2d');
 let ch = 0, glitch = 0;
