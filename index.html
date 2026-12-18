@@ -842,6 +842,63 @@ function genBridge() {
   };
 }
 
+function genRoadmap() {
+  const ideas = ['a study app for AP kids', 'a bakery delivery service', 'a beat-sharing site', 'a club sign-up tool'];
+  const stages = [
+    ['IDEATE', ['Pick a problem', 'Size the market', 'Name it']],
+    ['PLAN', ['Scope the MVP', 'Set milestones', 'Draft budget']],
+    ['BUILD', ['Landing page', 'Core feature', 'Beta testers']],
+    ['SHIP', ['Launch post', 'First 100 users', 'Get feedback']]
+  ];
+  const T = 14;
+  return (x, w, h, t, p) => {
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    const k = w / 960, cyc = t / T, lt = (cyc % 1) * T, idea = ideas[(cyc | 0) % ideas.length];
+    // prompt: the raw idea, typed in
+    const typed = idea.slice(0, Math.floor(clamp(lt / 2.2, 0, 1) * idea.length));
+    x.textBaseline = 'middle'; x.textAlign = 'left';
+    x.font = `${17 * k}px ${MONO}`; x.fillStyle = p.mid; x.fillText('IDEA >', 48 * k, h * .2);
+    x.font = `italic 300 ${30 * k}px Archivo, sans-serif`; x.fillStyle = p.fg;
+    const ix = 128 * k; x.fillText(typed, ix, h * .2);
+    if ((t * 2 | 0) % 2 || lt < 2.2) x.fillRect(ix + x.measureText(typed).width + 6 * k, h * .2 - 14 * k, 12 * k, 28 * k);
+    // the roadmap line
+    const ly = h * .43, xs = stages.map((_, i) => w * (.12 + i * .253));
+    const q = clamp((lt - 2.6) / 8.4, 0, 1.25), dp = Math.min(q, 1), dx = lerp(xs[0], xs[3], dp);
+    x.lineWidth = 3 * k;
+    x.strokeStyle = alpha(p.mid, .7); x.setLineDash([4 * k, 7 * k]);
+    x.beginPath(); x.moveTo(dx, ly); x.lineTo(xs[3], ly); x.stroke(); x.setLineDash([]);
+    x.strokeStyle = p.acc; x.beginPath(); x.moveTo(xs[0], ly); x.lineTo(dx, ly); x.stroke();
+    stages.forEach(([name, tasks], i) => {
+      const sx = xs[i], at = i / 3, on = dp >= at - 1e-3;
+      x.fillStyle = p.bg; x.strokeStyle = on ? p.acc : p.mid; x.lineWidth = 2.5 * k;
+      x.beginPath(); x.arc(sx, ly, 11 * k, 0, 7); x.fill(); x.stroke();
+      if (on) { x.fillStyle = p.acc; x.beginPath(); x.arc(sx, ly, 5 * k, 0, 7); x.fill(); }
+      x.textAlign = 'center'; x.font = `500 ${17 * k}px ${MONO}`; x.fillStyle = on ? p.fg : p.mid;
+      x.fillText(name, sx, ly - 34 * k);
+      x.textAlign = 'left'; x.font = `${14 * k}px ${MONO}`;
+      tasks.forEach((task, j) => {
+        const ty = ly + (48 + j * 32) * k, bx = sx - 84 * k, done = q >= at + (j + 1) * .07;
+        x.strokeStyle = done ? p.acc : p.mid; x.lineWidth = 1.5 * k; x.strokeRect(bx, ty - 8 * k, 16 * k, 16 * k);
+        if (done) {
+          x.beginPath(); x.moveTo(bx + 3.5 * k, ty); x.lineTo(bx + 7 * k, ty + 4 * k); x.lineTo(bx + 13 * k, ty - 4.5 * k); x.stroke();
+        }
+        x.fillStyle = done ? p.fg : p.mid; x.fillText(task, bx + 26 * k, ty);
+      });
+    });
+    // the traveller
+    const pulse = 1 + Math.sin(t * 6) * .25;
+    x.fillStyle = alpha(p.acc, .25); x.beginPath(); x.arc(dx, ly, 16 * k * pulse, 0, 7); x.fill();
+    x.fillStyle = p.acc; x.beginPath(); x.arc(dx, ly, 6 * k, 0, 7); x.fill();
+    // planning time: 85% of a project, down to 20%
+    const by = h * .82, bx0 = 48 * k, bw = w - 96 * k, pct = lerp(85, 20, clamp(q / 1.15, 0, 1));
+    x.font = `${14 * k}px ${MONO}`; x.fillStyle = p.mid; x.textAlign = 'left'; x.fillText('PLANNING TIME', bx0, by - 18 * k);
+    x.textAlign = 'right'; x.fillStyle = p.fg; x.fillText(`${Math.round(pct)}% OF THE PROJECT`, bx0 + bw, by - 18 * k);
+    x.fillStyle = alpha(p.mid, .35); x.fillRect(bx0, by, bw, 6 * k);
+    x.fillStyle = p.acc; x.fillRect(bx0, by, bw * pct / 100, 6 * k);
+    x.textAlign = 'left';
+  };
+}
+
 function genPlanet() {
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const off = document.createElement('canvas'), ox = off.getContext('2d');
@@ -1191,7 +1248,7 @@ function genLens() {
   };
 }
 
-const GENS = { launch: genLaunch, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
+const GENS = { launch: genLaunch, roadmap: genRoadmap, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
 
 /* ---------- plate runner ---------- */
 const plates = [];
@@ -1225,7 +1282,7 @@ const stringsPlate = Plate(document.getElementById('strings'), stringsDraw);
    ============================================================ */
 const CH = [
   { t: 'Boot' },
-  { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'launch', i: 1 },
+  { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'roadmap', i: 1 },
   { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'launch', d: { tags: 'JAVA,JAVASCRIPT,LOOPS,AP CSA 5,FIRST LINE,AP CSP', hot: 'AP CSA 5' }, i: 2 },
   { t: 'Hysteria', y: '2026', c: 'GAME', g: 'hysteria', i: 3 },
   { t: 'LensComp', y: '2026', c: 'RESEARCH', g: 'lens', i: 4 },
