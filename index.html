@@ -262,6 +262,22 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .portrait__img{position:relative;aspect-ratio:4/5;max-width:100%;background:var(--plate);overflow:hidden}
 .portrait__img canvas{position:absolute;inset:0;width:100%;height:100%}
 .portrait figcaption{display:flex;justify-content:space-between;gap:12px}
+/* music — a single by treble */
+.music{margin-top:16vh;border-top:1px solid var(--ink);padding-top:10px}
+.music__h{display:flex;justify-content:space-between;gap:12px}
+.music__body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end;margin-top:6vh}
+.music__play{width:clamp(72px,8vw,112px);aspect-ratio:1;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background-color .4s,color .4s}
+.music__play:hover,.music.is-playing .music__play{background:var(--ink);color:var(--paper)}
+.music__play svg{width:28%;height:28%}
+.music__play .i-pause,.music.is-playing .music__play .i-play{display:none}
+.music.is-playing .music__play .i-pause{display:block}
+.music__t{margin:0;font-family:var(--f-display);font-weight:200;font-variation-settings:"wdth" 62;font-size:clamp(64px,11vw,180px);line-height:.8;letter-spacing:-.05em}
+.music__t em{font-weight:300;font-size:.32em;letter-spacing:-.02em;color:var(--accent);margin-left:.3em;vertical-align:.35em}
+.music__wave{grid-column:1/-1;display:flex;align-items:center;gap:2px;height:72px;margin-top:4vh;cursor:pointer;touch-action:none}
+.music__wave i{flex:1;min-height:2px;background:var(--line);border-radius:1px;transition:background-color .25s}
+.music__wave i.on{background:var(--accent)}
+.music__foot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+
 .meta{grid-column:span 3;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:12px}
 .meta ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
 .meta--a{grid-column:1/4;grid-row:3;margin-top:8vh}
@@ -344,6 +360,8 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   .about__grid{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:6vh}
   .about__bio,.about__bio+.about__bio,.portrait,.meta,.meta--a,.meta--b,.meta--c,.meta--d,.meta--e{grid-column:1;grid-row:auto;margin:0}
   .portrait{margin:0}
+  .music{margin-top:10vh}
+  .music__wave{height:56px;gap:1px}
 
   .contact__body{grid-template-columns:minmax(0,1fr);margin-top:6vh;gap:40px}
   .mail{font-size:clamp(26px,8vw,48px)}
@@ -634,8 +652,21 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     <div class="meta meta--a mono"><span class="mute">Languages — code</span><ul><li>Java</li><li>JavaScript / TypeScript</li><li>Python</li><li>C#</li></ul></div>
     <div class="meta meta--b mono"><span class="mute">Tools</span><ul><li>React / Next.js, React Native</li><li>Node.js, Tailwind, Three.js</li><li>LLM APIs, prompt design, MCP</li><li>Unity, Blender, OpenSCAD</li><li>Python, NumPy, JAX</li><li>Git / GitHub</li></ul></div>
     <div class="meta meta--c mono"><span class="mute">Languages — spoken</span><ul><li>English, native</li><li>Bengali, native</li><li>Spanish, professional</li></ul></div>
-    <div class="meta meta--d mono"><span class="mute">Off the clock</span><ul><li>Electric bass</li><li>Producing R&amp;B</li><li>Table tennis</li><li>Skateboarding</li><li>Classical Singing</li></ul></div>
+    <div class="meta meta--d mono"><span class="mute">Off the clock</span><ul><li>Electric bass</li><li><a href="#music">Producing R&amp;B, as treble</a></li><li>Table tennis</li><li>Skateboarding</li><li>Classical Singing</li></ul></div>
     <div class="meta meta--e mono"><span class="mute">Currently</span><ul><li>Building LaunchOS</li><li>Building Hysteria</li><li>Code Coach, theCoderSchool</li><li>Class of 2029</li></ul></div>
+  </div>
+  <div class="music" id="music">
+    <div class="music__h mono"><span>Music — as treble</span><span>Original track · 2:30</span></div>
+    <div class="music__body">
+      <button class="music__play" id="mPlay" aria-label="Play Outlast by treble" data-cursor="play">
+        <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1v10l9-5z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>
+      </button>
+      <h3 class="music__t">Outlast<em>treble</em></h3>
+      <div class="music__wave" id="mWave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" aria-valuetext="0:00 of 2:30" data-peaks="3,4,1,1,3,27,14,3,2,1,19,22,18,0,67,25,84,76,53,86,59,64,83,61,73,96,29,68,86,64,64,88,28,83,74,59,48,78,23,97,84,78,72,70,66,89,66,77,90,7,3,1,3,6,71,25,95,76,58,90,61,34,82,86,79,92,43,69,91,66,71,93,27,75,98,73,100,51,4,3,3,3,3,3,2,30,64,65,88,65,68,88,30,66,88,67,90,81,27,91,78,56,91,65,49,90,88,84,92,27,10,7,7,4,2,1,0,0,0,0"></div>
+      <div class="music__foot mono mute"><span id="mTime">0:00</span><span>treble — Outlast</span><span id="mDur">2:30</span></div>
+    </div>
+    <audio id="mAudio" src="media/treble-outlast.mp3" preload="none"></audio>
   </div>
 </section>
 
@@ -1647,7 +1678,56 @@ const Audio = (() => {
     master.gain.setTargetAtTime(on ? .5 : 0, ac.currentTime, .8);
     if (on) { play(); timer = setInterval(play, 6400); } else { clearInterval(timer); }
   };
-  return { note };
+  const off = () => { if (on) btn.onclick(); };
+  return { note, off, isOn: () => on };
+})();
+
+/* ============================================================
+   MUSIC — "Outlast" by treble
+   ============================================================ */
+(() => {
+  const box = document.getElementById('music'), a = document.getElementById('mAudio');
+  const play = document.getElementById('mPlay'), wave = document.getElementById('mWave');
+  const tEl = document.getElementById('mTime'), dEl = document.getElementById('mDur');
+  const bars = wave.dataset.peaks.split(',').map((v) => {
+    const i = document.createElement('i'); i.style.height = Math.max(3, +v) + '%'; wave.appendChild(i); return i;
+  });
+  const fmt = (t) => { t = Math.floor(t || 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+  const dur = () => a.duration || 150;
+  let lit = -1;
+  function paint() {
+    const p = a.currentTime / dur(), n = Math.round(p * bars.length);
+    if (n !== lit) { bars.forEach((b, k) => b.classList.toggle('on', k < n)); lit = n; }
+    tEl.textContent = fmt(a.currentTime);
+    wave.setAttribute('aria-valuenow', Math.floor(a.currentTime));
+    wave.setAttribute('aria-valuetext', fmt(a.currentTime) + ' of ' + fmt(dur()));
+  }
+  function toggle() {
+    if (a.paused) { Audio.off(); a.play(); } else a.pause();
+  }
+  play.onclick = toggle;
+  a.addEventListener('play', () => { box.classList.add('is-playing'); play.setAttribute('aria-label', 'Pause Outlast by treble'); });
+  a.addEventListener('pause', () => { box.classList.remove('is-playing'); play.setAttribute('aria-label', 'Play Outlast by treble'); });
+  a.addEventListener('ended', () => { a.currentTime = 0; paint(); });
+  a.addEventListener('timeupdate', paint);
+  a.addEventListener('loadedmetadata', () => { dEl.textContent = fmt(a.duration); wave.setAttribute('aria-valuemax', Math.floor(a.duration)); });
+  // the ambient pad and the track never play over each other
+  document.getElementById('sound').addEventListener('click', () => { if (Audio.isOn()) a.pause(); });
+  function seekTo(x) {
+    const r = wave.getBoundingClientRect(), p = Math.min(1, Math.max(0, (x - r.left) / r.width));
+    if (a.readyState < 1) { a.preload = 'auto'; a.addEventListener('loadedmetadata', () => { a.currentTime = p * dur(); paint(); }, { once: true }); a.load(); }
+    else a.currentTime = p * dur();
+    paint();
+  }
+  let drag = false;
+  wave.addEventListener('pointerdown', (e) => { drag = true; wave.setPointerCapture(e.pointerId); seekTo(e.clientX); });
+  wave.addEventListener('pointermove', (e) => { if (drag) seekTo(e.clientX); });
+  wave.addEventListener('pointerup', () => { drag = false; if (a.paused) toggle(); });
+  wave.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 5, ArrowLeft: -5, ArrowUp: 5, ArrowDown: -5 }[e.key];
+    if (d) { e.preventDefault(); a.currentTime = Math.min(dur(), Math.max(0, a.currentTime + d)); paint(); }
+    else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+  });
 })();
 
 /* ============================================================
