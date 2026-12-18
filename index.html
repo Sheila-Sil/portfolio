@@ -842,6 +842,84 @@ function genBridge() {
   };
 }
 
+function genRoadmap() {
+  // A raw idea (a messy cloud of dots) streams along a roadmap, tidying up
+  // at each stage, and launches off the end.
+  const ideas = ['a study app for AP kids', 'a bakery delivery service', 'a beat-sharing site', 'a club sign-up tool'];
+  const C = [[.13, .58], [.27, .62], [.43, .5], [.6, .6], [.76, .5], [.87, .44], [.93, .18]];
+  const nodes = [[1, 'IDEATE', 1], [2, 'PLAN', -1], [3, 'BUILD', 1], [4, 'SHIP', -1]];
+  const N = 320, PT = [];
+  for (let i = 0; i < N; i++) PT.push({ ph: Math.random(), v: .045 + Math.random() * .03, a: Math.random() * 7, r: Math.random(), sp: (Math.random() - .5) * 2.4, j: Math.random() * 7 });
+  let poly = null, cum = null, len = 0, nodeS = null, lw = 0, lh = 0;
+  function build(w, h) {
+    poly = []; cum = [0]; len = 0; lw = w; lh = h;
+    const P = C.map(([u, v]) => [u * w, v * h]), M = 60;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+      for (let k = 0; k < M; k++) {
+        const t = k / M, t2 = t * t, t3 = t2 * t;
+        const f = (a, b, c, d) => .5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        poly.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+      }
+    }
+    poly.push(P[P.length - 1]);
+    for (let i = 1; i < poly.length; i++) { len += Math.hypot(poly[i][0] - poly[i - 1][0], poly[i][1] - poly[i - 1][1]); cum.push(len); }
+    nodeS = nodes.map(([ci]) => cum[ci * 60] / len);
+  }
+  function at(s) {
+    const d = clamp(s, 0, 1) * len; let lo = 0, hi = cum.length - 1;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] < d) lo = m; else hi = m; }
+    const A = poly[lo], B = poly[hi], f = (d - cum[lo]) / ((cum[hi] - cum[lo]) || 1);
+    const tx = B[0] - A[0], ty = B[1] - A[1], tl = Math.hypot(tx, ty) || 1;
+    return [lerp(A[0], B[0], f), lerp(A[1], B[1], f), -ty / tl, tx / tl];
+  }
+  return (x, w, h, t, p) => {
+    if (w !== lw || h !== lh) build(w, h);
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    const k = w / 960, T = 9, cyc = t / T, lt = (cyc % 1) * T, idea = ideas[(cyc | 0) % ideas.length];
+    // the idea, typed in
+    const typed = idea.slice(0, Math.floor(clamp(lt / 2, 0, 1) * idea.length));
+    x.textBaseline = 'middle'; x.textAlign = 'left';
+    x.font = `${18 * k}px ${MONO}`; x.fillStyle = p.mid; x.fillText('IDEA >', 48 * k, h * .19);
+    x.font = `italic 300 ${38 * k}px Archivo, sans-serif`; x.fillStyle = p.fg;
+    const ix = 132 * k; x.fillText(typed, ix, h * .19);
+    if ((t * 2 | 0) % 2 || lt < 2) x.fillRect(ix + x.measureText(typed).width + 8 * k, h * .19 - 18 * k, 14 * k, 36 * k);
+    // the road
+    x.strokeStyle = alpha(p.mid, .45); x.lineWidth = 1.2 * k; x.setLineDash([3 * k, 7 * k]);
+    x.beginPath(); poly.forEach((q, i) => i ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1])); x.stroke(); x.setLineDash([]);
+    // the dots: a cloud that feeds the road
+    const c0 = poly[0], CL = .35;
+    for (const q of PT) {
+      const s = (q.ph + t * q.v) % (1 + CL);
+      let px, py, sz, al, col = p.fg;
+      if (s < CL) {
+        const f = s / CL, ang = q.a + t * q.sp + Math.sin(t * 1.3 + q.j) * .6, rr = (14 + q.r * 70) * k * (1 - f * f);
+        px = c0[0] + Math.cos(ang) * rr * 1.3; py = c0[1] + Math.sin(ang) * rr; sz = 1.6 * k; al = .35 + .4 * f; col = p.mid;
+      } else {
+        const u = (s - CL), [ax, ay, nx, ny] = at(u);
+        let tidy = 1; for (const ns of nodeS) if (u > ns) tidy *= .45;
+        const jit = Math.sin(t * 3 + q.j * 9) * (q.r - .5) * 46 * k * tidy;
+        px = ax + nx * jit; py = ay + ny * jit; sz = (1.8 + .9 * (1 - tidy)) * k;
+        al = u > .9 ? (1 - u) / .1 : 1; if (u > nodeS[3]) col = p.acc;
+      }
+      x.fillStyle = alpha(col, al); x.beginPath(); x.arc(px, py, sz, 0, 7); x.fill();
+    }
+    // stages
+    nodes.forEach(([, name, side], i) => {
+      const [nx0, ny0] = at(nodeS[i]), last = i === 3;
+      x.fillStyle = p.bg; x.strokeStyle = last ? p.acc : p.fg; x.lineWidth = 2.5 * k;
+      x.beginPath(); x.arc(nx0, ny0, 11 * k, 0, 7); x.fill(); x.stroke();
+      x.fillStyle = last ? p.acc : p.fg; x.beginPath(); x.arc(nx0, ny0, 4.5 * k, 0, 7); x.fill();
+      x.textAlign = 'center'; x.font = `500 ${22 * k}px ${MONO}`;
+      x.fillText(name, nx0, ny0 + side * 40 * k);
+    });
+    // one number
+    x.textAlign = 'left'; x.font = `${16 * k}px ${MONO}`; x.fillStyle = p.mid;
+    x.fillText('PLANNING TIME', 48 * k, h * .85);
+    x.fillStyle = p.fg; x.fillText('85% → 20%', 48 * k + x.measureText('PLANNING TIME  ').width, h * .85);
+  };
+}
+
 function genPlanet() {
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
   const off = document.createElement('canvas'), ox = off.getContext('2d');
@@ -1191,7 +1269,7 @@ function genLens() {
   };
 }
 
-const GENS = { launch: genLaunch, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
+const GENS = { launch: genLaunch, roadmap: genRoadmap, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
 
 /* ---------- plate runner ---------- */
 const plates = [];
@@ -1225,7 +1303,7 @@ const stringsPlate = Plate(document.getElementById('strings'), stringsDraw);
    ============================================================ */
 const CH = [
   { t: 'Boot' },
-  { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'launch', i: 1 },
+  { t: 'LaunchOS', y: '2025', c: 'AI PRODUCT', g: 'roadmap', i: 1 },
   { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'launch', d: { tags: 'JAVA,JAVASCRIPT,LOOPS,AP CSA 5,FIRST LINE,AP CSP', hot: 'AP CSA 5' }, i: 2 },
   { t: 'Hysteria', y: '2026', c: 'GAME', g: 'hysteria', i: 3 },
   { t: 'LensComp', y: '2026', c: 'RESEARCH', g: 'lens', i: 4 },
