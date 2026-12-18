@@ -1260,11 +1260,11 @@ function drawScreen(t) {
     sx.fillStyle = P.bg; sx.fillRect(0, 0, W, H);
     sx.fillStyle = P.fg; sx.textBaseline = 'alphabetic';
     sx.font = 'italic 200 150px Archivo, sans-serif';
-    sx.fillText('sheila', 56, 250); sx.fillText('sil.', 56, 400);
-    if ((t * 1.6 | 0) % 2) sx.fillRect(56 + sx.measureText('sil.').width + 18, 330, 34, 72);
+    sx.fillText('sheila', 56, 212); sx.fillText('sil.', 56, 352);
+    if ((t * 1.6 | 0) % 2) sx.fillRect(56 + sx.measureText('sil.').width + 18, 282, 34, 72);
     sx.font = `22px ${MONO}`; sx.fillStyle = P.mid;
-    sx.fillText('PORTFOLIO — VOL.01', 60, 470);
-    sx.fillStyle = P.acc; sx.fillText('PRESS ▶ TO BROWSE', 60, 506);
+    sx.fillText('PORTFOLIO — VOL.01', 60, 414);
+    sx.fillStyle = P.acc; sx.fillText('PRESS ▶ TO BROWSE', 60, 450);
   } else c.draw(sx, W, H, t, P);
   // overlay chrome
   sx.fillStyle = 'rgba(6,8,11,.78)'; sx.fillRect(0, 0, W, 50); sx.fillRect(0, H - 50, W, 50);
