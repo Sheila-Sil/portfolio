@@ -172,6 +172,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
 .specs dd{margin:0;font-family:var(--f-mono);font-size:11px;letter-spacing:.02em}
 .panel__desc{margin:0;max-width:44ch;font-size:15px;line-height:1.6}
 .lnk{display:inline-flex;align-items:center;gap:10px;text-decoration:none;align-self:flex-start;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.lnks{display:flex;flex-wrap:wrap;gap:14px 28px}
 .lnk span{transition:transform .6s var(--ease)}
 .lnk:hover span{transform:translate(3px,-3px)}
 
@@ -442,15 +443,15 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
       <span class="mono">Projects, 2024 — 2026</span>
       <div class="work__ctrl">
         <button class="arrow arrow--prev" id="wPrev" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M15 8H1m6-6L1 8l6 6" fill="none" stroke="currentColor"/></svg></button>
-        <span class="work__count" id="wCount">00<small>/04</small></span>
+        <span class="work__count" id="wCount">00<small>/05</small></span>
         <button class="arrow" id="wNext" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h14M9 2l6 6-6 6" fill="none" stroke="currentColor"/></svg></button>
       </div>
     </div>
     <div class="work__bar"><i id="wBar"></i></div>
     <div class="work__track" id="track">
       <div class="panel panel--intro">
-        <h2>Selected<br><em>projects</em><sup>(04)</sup></h2>
-        <p>Four things I built from zero: a planning tool that hit 1,000+ users in four months, a tutoring program where every AP student scored a 4 or 5, an open-world game that runs in the browser, and the code behind my astrophysics paper.</p>
+        <h2>Selected<br><em>projects</em><sup>(05)</sup></h2>
+        <p>Five things I built from zero: a planning tool that hit 1,000+ users in four months, a tutoring program where every AP student scored a 4 or 5, an open-world game that runs in the browser, the code behind my astrophysics paper, and an app that explains official mail in five languages.</p>
       </div>
 
       <article class="panel" data-i="1">
@@ -463,7 +464,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>A raw idea in, a roadmap out.</span><span>1,000+ users</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">01 / 04</span>
+          <span class="panel__idx mono">01 / 05</span>
           <h3 class="panel__title">Launch<em>OS</em></h3>
           <p class="panel__desc">An AI project planner. Give it a raw idea and it hands back milestones, tasks and what to do next. I built the prompting pipeline and shipped 50+ features on my own. It reached 1,000+ users in four months with $0 spent on ads.</p>
           <dl class="specs mono"><dt>Year</dt><dd>2025 — now</dd><dt>Role</dt><dd>Founder, solo developer</dd><dt>Stack</dt><dd>React, Vite, Tailwind, Three.js, LLM API, Base44</dd><dt>Result</dt><dd>Planning time 85% → 20%</dd></dl>
@@ -477,7 +478,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>JavaScript and Java, from a first line to AP.</span><span>30+ students, by referral</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">02 / 04</span>
+          <span class="panel__idx mono">02 / 05</span>
           <h3 class="panel__title">Byte<em>Bridge</em></h3>
           <p class="panel__desc">A computer science tutoring program I founded and teach. I wrote the curriculum: project-based Java and JavaScript, from a first line of code up to AP level. Every student who took AP CSA or AP CSP scored a 4 or 5.</p>
           <dl class="specs mono"><dt>Year</dt><dd>2024 — now</dd><dt>Role</dt><dd>Founder, instructor</dd><dt>Students</dt><dd>30+, all by referral</dd><dt>Revenue</dt><dd>$2K+</dd></dl>
@@ -493,7 +494,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>Recorded from the browser build.</span><span>Five characters, three endings each</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">03 / 04</span>
+          <span class="panel__idx mono">03 / 05</span>
           <h3 class="panel__title">Hys<em>teria</em></h3>
           <p class="panel__desc">An unofficial open-world fan game inspired by Netflix's <em>The Body</em>, set in a small town on Halloween 2004. Walk the whole town, go inside buildings, drive, and talk to a cast who remember your choices.</p>
           <dl class="specs mono"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Solo developer</dd><dt>Stack</dt><dd>JavaScript, Three.js, WebGL, rigged glTF</dd><dt>Scope</dt><dd>20 chapters, 10 side jobs, 12 secrets</dd></dl>
@@ -507,11 +508,32 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
           <figcaption class="mono mute"><span>The right half is quantized in 8 × 8 blocks.</span><span>Rubin &amp; Euclid</span></figcaption>
         </figure>
         <div class="panel__text">
-          <span class="panel__idx mono">04 / 04</span>
+          <span class="panel__idx mono">04 / 05</span>
           <h3 class="panel__title">Lens<em>Comp</em></h3>
           <p class="panel__desc">Code for my paper, <em>How Much Dark Matter Signal Does Image Compression Destroy?</em> It simulates gravitational lenses, compresses them with three codec families, and measures how much information about dark matter survives. One script reproduces every table and figure.</p>
           <dl class="specs mono"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Author</dd><dt>Stack</dt><dd>Python, NumPy, JAX, OpenJPEG, pytest</dd><dt>Codecs</dt><dd>Rice, JPEG 2000, neural</dd></dl>
           <a class="lnk mono" href="https://github.com/Sheila-Sil/lens-compression-fisher" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
+        </div>
+      </article>
+
+      <article class="panel" data-i="5">
+        <figure class="panel__fig">
+          <a class="media" href="https://sheila-sil.github.io/open-letter/frontend/" target="_blank" rel="noopener" aria-label="Try Open Letter" data-cursor="visit">
+            <video class="media__v" src="media/open-letter-demo.mp4" poster="media/open-letter-poster.jpg" muted loop playsinline preload="metadata" aria-label="Open Letter demo: private numbers covered on a sample Medicaid letter, the deadline banner, the checklist, a quote matched to the letter, and the same result in Arabic"></video>
+            <span class="media__chip mono">App demo</span>
+            <span class="media__fallback"><b>Open Letter</b><span class="mono">Open the live app ↗</span></span>
+          </a>
+          <figcaption class="mono mute"><span>Shown with the built-in example letter.</span><span>Five languages</span></figcaption>
+        </figure>
+        <div class="panel__text">
+          <span class="panel__idx mono">05 / 05</span>
+          <h3 class="panel__title">Open <em>Letter</em></h3>
+          <p class="panel__desc">Take a photo of a confusing official letter and get the deadline, a checklist and a plain explanation in English, Spanish, Chinese, Vietnamese or Arabic. Private numbers are covered on your phone before anything is uploaded, and every quote the AI gives is checked against the letter.</p>
+          <dl class="specs mono"><dt>Year</dt><dd>2026</dd><dt>Role</dt><dd>Solo developer</dd><dt>Stack</dt><dd>JavaScript, Python, FastAPI, Tesseract.js, Gemini / Claude</dd><dt>Privacy</dt><dd>On-device OCR, letters never saved</dd></dl>
+          <div class="lnks">
+            <a class="lnk mono" href="https://sheila-sil.github.io/open-letter/frontend/" target="_blank" rel="noopener">Try Open Letter <span>↗</span></a>
+            <a class="lnk mono" href="https://github.com/Sheila-Sil/open-letter" target="_blank" rel="noopener">View on GitHub <span>↗</span></a>
+          </div>
         </div>
       </article>
     </div>
@@ -525,7 +547,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
   <div class="awards__grid">
     <article class="award" id="aw-space">
       <figure class="award__fig">
-        <div class="award__img"><span class="panel__corner mono">Fig. 05 — Planet, ordered dither</span><canvas data-gen="planet"></canvas></div>
+        <div class="award__img"><span class="panel__corner mono">Fig. 06 — Planet, ordered dither</span><canvas data-gen="planet"></canvas></div>
         <figcaption class="mono mute"><span>Rendered in a 4 × 4 Bayer matrix.</span><span>Dallas</span></figcaption>
       </figure>
       <span class="panel__idx mono">01 / 06</span>
@@ -535,7 +557,7 @@ body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;
     </article>
     <article class="award award--low" id="aw-anim">
       <figure class="award__fig">
-        <div class="award__img"><span class="panel__corner mono">Fig. 06 — Cleanup run, in ASCII</span><canvas data-gen="boat"></canvas></div>
+        <div class="award__img"><span class="panel__corner mono">Fig. 07 — Cleanup run, in ASCII</span><canvas data-gen="boat"></canvas></div>
         <figcaption class="mono mute"><span>Fun Fact: My project was on keeping waters clean.</span><span>22nd globally</span></figcaption>
       </figure>
       <span class="panel__idx mono">02 / 06</span>
@@ -1269,7 +1291,45 @@ function genLens() {
   };
 }
 
-const GENS = { launch: genLaunch, roadmap: genRoadmap, bridge: genBridge, hysteria: genHysteria, lens: genLens, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
+function genLetter() {
+  // a scan passes down a letter: private numbers get covered, the deadline gets found
+  const words = ['DEADLINE', 'FECHA LÍMITE', '截止日期', 'HẠN CHÓT', 'الموعد النهائي'];
+  // [x, width, kind] per line, as fractions of the text column; kind 1 = private, 2 = deadline
+  const rows = [[[0, .42]], [[0, .3]], [], [[0, .24], [.28, .34, 1]], [[0, .18], [.22, .28, 1]], [], [[0, .94]], [[0, .88]], [[0, .7, 2]], [], [[0, .96]], [[0, .9]], [[0, .52], [.56, .3, 1]], [[0, .8]], [], [[0, .36]]];
+  return (x, w, h, t, p) => {
+    x.fillStyle = p.bg; x.fillRect(0, 0, w, h);
+    const u = Math.min(w, h) / 600, ph = h * .74, pw = ph * .76, px = w * .31 - pw / 2, py = (h - ph) / 2;
+    const q = (t % 9) / 9, s = clamp(q / .5, 0, 1), sy = py + ph * s, m = pw * .1, tw = pw - 2 * m, step = (ph - 2 * m) / rows.length;
+    x.fillStyle = alpha(p.fg, .05); x.fillRect(px, py, pw, ph);
+    x.strokeStyle = alpha(p.fg, .6); x.lineWidth = u; x.strokeRect(px, py, pw, ph);
+    let dy = 0;
+    rows.forEach((row, i) => {
+      const y = py + m + i * step;
+      for (const [a, b, k] of row) {
+        const seen = y < sy, bx = px + m + a * tw, bw = b * tw;
+        if (k === 2) dy = y + step * .25;
+        if (k === 1 && seen) { x.fillStyle = p.fg; x.fillRect(bx - 3 * u, y - 4 * u, bw + 6 * u, step * .5 + 8 * u); }
+        else { x.fillStyle = k === 2 && seen ? p.acc : alpha(p.fg, .32); x.fillRect(bx, y, bw, step * .5); }
+      }
+    });
+    if (s < 1) { x.fillStyle = p.acc; x.fillRect(px - 14 * u, sy, pw + 28 * u, 2 * u); }
+    if (dy < sy) {
+      const rx = w * .58, word = words[(t / 1.8 | 0) % words.length];
+      x.strokeStyle = p.acc; x.lineWidth = u; x.beginPath(); x.moveTo(px + m + .7 * tw + 6 * u, dy); x.lineTo(rx - 14 * u, dy); x.stroke();
+      x.textAlign = 'left'; x.textBaseline = 'middle';
+      x.fillStyle = p.acc; x.font = `${34 * u}px ${MONO}`; x.fillText(word, rx, dy);
+      x.font = `${15 * u}px ${MONO}`;
+      ['WHAT IT MEANS', 'WHAT TO DO', 'WHO TO CALL'].forEach((l, i) => {
+        const y = dy + (62 + i * 36) * u, on = q > .52 + i * .07;
+        x.strokeStyle = on ? p.acc : p.mid; x.strokeRect(rx, y - 7 * u, 14 * u, 14 * u);
+        if (on) { x.fillStyle = p.acc; x.fillRect(rx + 3 * u, y - 4 * u, 8 * u, 8 * u); }
+        x.fillStyle = on ? p.fg : p.mid; x.fillText(l, rx + 28 * u, y);
+      });
+    }
+  };
+}
+
+const GENS = { launch: genLaunch, roadmap: genRoadmap, bridge: genBridge, hysteria: genHysteria, lens: genLens, letter: genLetter, planet: genPlanet, boat: genBoat, rank: genRank, voice: genVoice };
 
 /* ---------- plate runner ---------- */
 const plates = [];
@@ -1307,6 +1367,7 @@ const CH = [
   { t: 'ByteBridge', y: '2024—', c: 'TEACHING', g: 'launch', d: { tags: 'JAVA,JAVASCRIPT,LOOPS,AP CSA 5,FIRST LINE,AP CSP', hot: 'AP CSA 5' }, i: 2 },
   { t: 'Hysteria', y: '2026', c: 'GAME', g: 'hysteria', i: 3 },
   { t: 'LensComp', y: '2026', c: 'RESEARCH', g: 'lens', i: 4 },
+  { t: 'Open Letter', y: '2026', c: 'AI PRODUCT', g: 'letter', i: 5 },
   { t: 'Space Apps', y: '2025', c: 'AWARD', g: 'planet', el: 'aw-space' },
   { t: 'Ocean', y: '2021', c: 'AWARD', g: 'boat', el: 'aw-anim' }
 ];
@@ -1419,7 +1480,7 @@ const Work = (() => {
   const vw = () => innerWidth, vh = () => innerHeight;
   function layout() {
     if (mobileQ.matches) { sec.style.height = ''; return; }
-    maxX = Math.max(0, track.scrollWidth - vw());
+    maxX = Math.max(0, track.scrollWidth + parseFloat(getComputedStyle(track).paddingRight) - vw()); // scrollWidth leaves out the end padding
     sec.style.height = (maxX + vh()) + 'px';
     secTop = sec.getBoundingClientRect().top + scrollY; secH = maxX + vh();
   }
